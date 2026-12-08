@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "agent": "serp-intelligence-agent",
+    "run_id": "run",
+    "created_at": "2026-12-08T14:21:05+00:00",
+    "status": "OK",
+    "inputs": [],
+    "blockers": [],
+    "data_gaps": [
+      "SERP data unavailable: Brak skonfigurowanego DataForSEO/Semrush/Ahrefs i brak ręcznego zrzutu SERP w demo"
+    ]
+  },
+  "keyword": "meta description",
+  "country": "PL",
+  "language": "pl",
+  "availability": "UNAVAILABLE",
+  "collected_at": "2026-12-08T14:21:05+00:00",
+  "method": null,
+  "organic": [],
+  "people_also_ask": [],
+  "related_searches": [],
+  "ai_overview": {
+    "status": "UNKNOWN",
+    "present": null,
+    "cited_sources": []
+  },
+  "features": [],
+  "alternatives": [
+    "Connect DataForSEO (DATAFORSEO_LOGIN/PASSWORD) — SERP incl. PAA and AI Overview items",
+    "Semrush or Ahrefs API (keyword + SERP features) if the project has a plan with API units",
+    "Manual capture: Google in the target country/language (incognito, location set, signed out), save TOP10 URLs, PAA questions and AI Overview presence/sources to manual CSV — record date, device, location",
+    "Google Search Console: queries the site already ranks for (own data, not competitors)",
+    "Google autocomplete / related searches captured manually"
+  ]
+}

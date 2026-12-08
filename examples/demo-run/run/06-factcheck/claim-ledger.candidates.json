@@ -1,0 +1,329 @@
+{
+  "article_path": "examples/demo-run/run/05-draft/article.md",
+  "article_sha256": "12ede1d67b798783efff5ceeb81712a6d5dd50ece208f43d961825ae8fb1414f",
+  "claims": [
+    {
+      "id": "C001",
+      "text": "Meta description to opis strony, który proponujesz Google, ale to nie Ty decydujesz, czy trafi do wyników.",
+      "location": {
+        "section": "intro",
+        "paragraph": 1
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C002",
+      "text": "Google tworzy fragment opisu (snippet) głównie z treści strony, a Twój opis wykorzystuje wtedy, gdy trafniej streszcza stronę.",
+      "location": {
+        "section": "intro",
+        "paragraph": 1
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C003",
+      "text": "Najważniejsze wnioski** > - Snippet powstaje głównie z treści strony; opis jest jednym z możliwych źródeł. > - Google nie podaje limitu długości, ale przycina snippet do szerokości ekranu. > - Każda strona potrzebuje własnego opisu z konkretnymi informacjami.",
+      "location": {
+        "section": "intro",
+        "paragraph": 2
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C004",
+      "text": "Według dokumentacji Google Search Central Google tworzy go przede wszystkim automatycznie z treści strony (Google: Control your snippets in search results).",
+      "location": {
+        "section": "Skąd Google bierze opis strony w wynikach?",
+        "paragraph": 1
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C005",
+      "text": "Meta description jest tylko jednym z możliwych źródeł: Google czasem go używa, jeśli opisuje stronę trafniej niż fragment wzięty z jej treści.",
+      "location": {
+        "section": "Skąd Google bierze opis strony w wynikach?",
+        "paragraph": 1
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C006",
+      "text": "Ten sam adres może też dostać różne snippety dla różnych zapytań, bo Google dobiera fragment najlepiej pasujący do tego, czego szuka użytkownik.",
+      "location": {
+        "section": "Skąd Google bierze opis strony w wynikach?",
+        "paragraph": 2
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C007",
+      "text": "Google nie wyznacza limitu długości opisu.",
+      "location": {
+        "section": "Jak długi powinien być meta description?",
+        "paragraph": 1
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C008",
+      "text": "Dokumentacja mówi wprost, że opis może mieć dowolną długość, a snippet jest w wynikach przycinany w razie potrzeby, zwykle do szerokości ekranu urządzenia (Google Search Central).",
+      "location": {
+        "section": "Jak długi powinien być meta description?",
+        "paragraph": 1
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C009",
+      "text": "Nie jest to reguła Google.",
+      "location": {
+        "section": "Jak długi powinien być meta description?",
+        "paragraph": 2
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C010",
+      "text": "W przykładach Google opis złożony z dwóch słów jest oznaczony jako zbyt krótki.",
+      "location": {
+        "section": "Jak długi powinien być meta description?",
+        "paragraph": 3
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C011",
+      "text": "Wytyczne Google sprowadzają się do tego, by opis trafnie streszczał konkretną stronę.",
+      "location": {
+        "section": "Jak napisać dobry meta description?",
+        "paragraph": 1
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C012",
+      "text": "Google zaznacza, że identyczne lub podobne opisy na wszystkich stronach serwisu nie są pomocne.",
+      "location": {
+        "section": "Jak napisać dobry meta description?",
+        "paragraph": 3
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C013",
+      "text": "Opis zbudowany z długiego ciągu słów kluczowych nie daje użytkownikowi jasnego obrazu strony i według Google rzadziej zostaje pokazany jako snippet.",
+      "location": {
+        "section": "Jak napisać dobry meta description?",
+        "paragraph": 5
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C014",
+      "text": "W dużych serwisach opartych na bazie danych, takich jak sklepy z tysiącami produktów, Google uznaje programowe generowanie opisów za właściwe i do niego zachęca.",
+      "location": {
+        "section": "Jak napisać dobry meta description?",
+        "paragraph": 8
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C015",
+      "text": "Jeśli nie chcesz, żeby Google pokazywał opis tekstowy strony albo jej fragmentu, masz do dyspozycji trzy reguły ze specyfikacji robots meta tag (Google Search Central: robots meta tag):",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?",
+        "paragraph": 1
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C016",
+      "text": "Według specyfikacji blokuje też użycie treści strony jako bezpośredniego wejścia dla AI Overviews i AI Mode. - `max-snippet:[liczba]` ogranicza snippet do podanej liczby znaków.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?",
+        "paragraph": 2
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C017",
+      "text": "Wartość 0 działa jak `nosnippet`, a -1 oznacza, że długość wybiera Google. - `data-nosnippet` to atrybut HTML, którym wykluczasz fragment strony.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?",
+        "paragraph": 2
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C018",
+      "text": "Gdy strona ma jednocześnie `max-snippet` i `nosnippet`, Google stosuje regułę bardziej restrykcyjną, czyli `nosnippet`.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?",
+        "paragraph": 4
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    },
+    {
+      "id": "C019",
+      "text": "Każde wynika z wytycznych Google opisanych wyżej:",
+      "location": {
+        "section": "Checklista przed publikacją opisu",
+        "paragraph": 1
+      },
+      "kind": "third_party_statement",
+      "detected_kinds": [
+        "third_party_statement"
+      ],
+      "material": true,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "PENDING — not yet verified by Fact-Checking Agent"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "at": "2026-12-08T14:34:01+00:00",
+  "total": 65.0,
+  "threshold": 90,
+  "dimensions": {
+    "search_intent": {
+      "score": 11.0,
+      "max": 15,
+      "cap": null
+    },
+    "credibility": {
+      "score": 16.0,
+      "max": 20,
+      "cap": null
+    },
+    "information_gain": {
+      "score": 5.0,
+      "max": 15,
+      "cap": null
+    },
+    "completeness": {
+      "score": 6.0,
+      "max": 10,
+      "cap": null
+    },
+    "eeat": {
+      "score": 4.0,
+      "max": 10,
+      "cap": null
+    },
+    "readability": {
+      "score": 8.0,
+      "max": 10,
+      "cap": null
+    },
+    "semantic_seo": {
+      "score": 4.0,
+      "max": 5,
+      "cap": null
+    },
+    "internal_linking": {
+      "score": 4.0,
+      "max": 5,
+      "cap": null
+    },
+    "technical_seo": {
+      "score": 3.0,
+      "max": 5,
+      "cap": null
+    },
+    "aeo_geo": {
+      "score": 4.0,
+      "max": 5,
+      "cap": null
+    }
+  },
+  "machine_signals": {
+    "ledger_ok": true,
+    "banned_phrases": null,
+    "technical_fail": false,
+    "below_min_links": null,
+    "no_ig_elements": false
+  },
+  "blockers": [
+    "Content Quality Score 65.0 < 90"
+  ],
+  "warnings": [],
+  "ok": false,
+  "note": "Internal editorial metric — not a Google score.",
+  "repair_cycle": {
+    "cycle": 1,
+    "max": 3,
+    "escalate_to_human": true,
+    "same_version": true,
+    "reason": "required fixes need owner input (cannot be produced without fabrication)",
+    "owner_input_needed": [
+      "Add a real named author (or expert reviewer) with a short bio and relevant experience, and a visible publish/update date. Without author_profiles the Article schema has no Person author.",
+      "Add real information gain: the anonymised client CTR before/after case study (brief owner question), or a small own test (e.g. N Polish pages: how often Google showed the meta description vs rewritten text, by query type). At minimum add 2-3 before/after Polish description rewrites with reasoning.",
+      "Turn the CTA into an explicit, specific offer in line with brief ('Zamów audyt SEO'). Say what the audit checks (duplicate or missing descriptions, conflicting robots rules), with no promises of rankings or traffic. Confirm the reverse link from /blog/meta-tagi-seo/ is added."
+    ]
+  },
+  "meta": {
+    "agent": "score",
+    "run_id": "run",
+    "created_at": "2026-12-08T14:34:01+00:00",
+    "status": "NEEDS_HUMAN",
+    "inputs": [],
+    "blockers": [],
+    "data_gaps": []
+  }
+}

@@ -1,0 +1,8 @@
+{"status_code": 20000, "tasks": [{"status_code": 20000, "status_message": "Ok.", "result": [{"keyword": "kompostownik ogrodowy", "datetime": "2026-12-01 10:00:00 +00:00",
+ "items": [
+  {"type": "ai_overview", "references": [{"url": "https://www.example.org/kompost", "title": "Kompost", "domain": "example.org"}]},
+  {"type": "organic", "rank_group": 1, "url": "https://www.example.org/kompostownik", "title": "Kompostownik – poradnik", "description": "...", "domain": "example.org"},
+  {"type": "people_also_ask", "items": [{"type": "people_also_ask_element", "title": "Gdzie postawić kompostownik?"}]},
+  {"type": "organic", "rank_group": 2, "url": "https://www.example.net/kompost", "title": "Jak założyć kompost", "description": "...", "domain": "example.net"},
+  {"type": "related_searches", "items": ["kompostownik drewniany", "kompostownik termiczny"]}
+ ]}]}]}

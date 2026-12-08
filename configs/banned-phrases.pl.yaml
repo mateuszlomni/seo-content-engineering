@@ -1,0 +1,44 @@
+# Zwroty zakazane / ryzykowne (PL). Rozszerzalne w project.config.yaml -> voice.forbidden_phrases.
+# severity: block = musi zniknąć przed publikacją; warn = do przejrzenia przez Human Language Editor.
+# Dopasowanie: bez rozróżniania wielkości liter; "regex" = wyrażenie regularne Pythona.
+language: pl
+phrases:
+  # puste wstępy i wypełniacze
+  - {text: "warto zauważyć", severity: block, hint: "Usuń i podaj samą informację."}
+  - {text: "warto podkreślić", severity: block, hint: "Usuń; jeśli coś jest ważne, pokaż dlaczego."}
+  - {text: "warto wiedzieć", severity: warn, hint: "Zwykle zbędne."}
+  - {text: "w dzisiejszym dynamicznym świecie", severity: block}
+  - {text: "w dzisiejszych czasach", severity: warn}
+  - {text: "w erze cyfrowej", severity: block}
+  - {text: "zanurzmy się", severity: block}
+  - {text: "przyjrzyjmy się bliżej", severity: warn}
+  - {text: "nie da się ukryć", severity: warn}
+  - {text: "nie jest tajemnicą", severity: warn}
+  # przesadny marketing
+  - {text: "niezwykle istotne", severity: block, hint: "Pokaż konsekwencję zamiast przymiotnika."}
+  - {text: "niezwykle ważne", severity: warn}
+  - {text: "idealne rozwiązanie", severity: block}
+  - {text: "wyjątkowe doświadczenie", severity: block}
+  - {text: "kluczowy aspekt", severity: block}
+  - {text: "kluczowym aspektem", severity: block}
+  - {text: "rewolucyjne rozwiązanie", severity: block}
+  - {text: "przełomowe rozwiązanie", severity: block}
+  - {text: "kompleksowe rozwiązanie", severity: warn}
+  - {text: "gra zmieniająca zasady", severity: block}
+  - {text: "game changer", severity: block}
+  - {text: "na najwyższym poziomie", severity: warn}
+  # schematyczne konstrukcje
+  - {regex: "niezależnie od tego,? czy jeste(ś|ście)", severity: block, label: "Niezależnie od tego, czy jesteś..."}
+  - {regex: "podsumowując,? można stwierdzić", severity: block, label: "Podsumowując, można stwierdzić..."}
+  - {regex: "^podsumowując\\b", severity: warn, label: "Podsumowując (na początku akapitu)"}
+  - {regex: "w tym artykule (dowiesz się|omówimy|przyjrzymy)", severity: warn, label: "Zapowiedź artykułu zamiast odpowiedzi"}
+  - {regex: "to nie tylko .{1,40}, (ale|lecz) (również|także)", severity: warn, label: "To nie tylko X, ale także Y"}
+  - {text: "odgrywa kluczową rolę", severity: block}
+  - {text: "stanowi doskonały wybór", severity: warn}
+  - {text: "pozwala na", severity: info, hint: "Często lepiej: umożliwia / czasownik wprost."}
+
+style_rules:
+  max_em_dashes_per_1000_words: 4        # nadużywanie długich myślników (—)
+  paragraph_length_cv_min: 0.18          # współczynnik zmienności długości akapitów; niżej = monotonia
+  max_same_sentence_opening: 3           # ile zdań może zaczynać się tym samym słowem w sekcji
+  max_sentence_words: 35                 # dłuższe zdania => ostrzeżenie

@@ -1,0 +1,1389 @@
+{
+  "meta": {
+    "agent": "fact-checking-agent",
+    "run_id": "run",
+    "status": "OK"
+  },
+  "article_path": "examples/demo-run/run/05-draft/article.md",
+  "article_sha256": "ece1cf58159ef4caa687109b51d7b6e5c632b71dacde387cf94381c022706b3d",
+  "risk_level": "medium",
+  "verification_rounds": [
+    {
+      "round": 1,
+      "at": "2026-12-08",
+      "article_sha256": "12ede1d67b798783efff5ceeb81712a6d5dd50ece208f43d961825ae8fb1414f",
+      "scope": "full",
+      "by": "fact-checking-agent",
+      "notes": "Full read of article.md; all claims checked against S1 and S2 (fetched 2026-12-08). Result: BLOCKED (C005, C026, C037 PARTIALLY VERIFIED; C041 CONTRADICTED; 2 cross-section contradictions)."
+    },
+    {
+      "round": 2,
+      "at": "2026-12-08",
+      "article_sha256": "ece1cf58159ef4caa687109b51d7b6e5c632b71dacde387cf94381c022706b3d",
+      "scope": "full",
+      "by": "fact-checking-agent",
+      "notes": "Full re-read of revised article.md (diff vs round 1: lines 7, 32, 44, 68, 71 changed). All 43 claims re-checked; S1 and S2 re-downloaded 2026-12-08, text unchanged since round 1 (Last updated 2026-04-20 / 2026-03-24)."
+    }
+  ],
+  "claims": [
+    {
+      "id": "C001",
+      "text": "Meta description to opis strony, który proponujesz Google, ale to nie Ty decydujesz, czy trafi do wyników.",
+      "location": {
+        "section": "intro"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Google will sometimes use the <meta name=\"description\"> tag from a page to generate a snippet",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1 says Google only 'sometimes' uses the meta description tag to generate the snippet, so the site owner proposes but does not decide. Page shows 'Last updated' date (S1 2026-04-20, S2 2026-03-24), used as published; within the 36-month limit."
+    },
+    {
+      "id": "C002",
+      "text": "Google tworzy fragment opisu (snippet) głównie z treści strony, a Twój opis wykorzystuje wtedy, gdy trafniej streszcza stronę.",
+      "location": {
+        "section": "intro"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Snippets are primarily created from the page content itself.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "uses the meta description HTML element if it might give users a more accurate description",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1 states snippets are primarily created from page content and the meta description is sometimes used when it gives a more accurate description. Matches."
+    },
+    {
+      "id": "C003",
+      "text": "Pisz go więc jako krótkie, konkretne podsumowanie jednej podstrony, bez listy słów kluczowych i bez liczenia na sztywny limit znaków.",
+      "location": {
+        "section": "intro"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "a short, relevant summary of what a particular page is about",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "long strings of keywords don't give users a clear idea of the page's content",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "There's no limit on how long a meta description can be",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Advice mirrors S1: a short, relevant summary of a particular page; keyword strings are discouraged; there is no length limit."
+    },
+    {
+      "id": "C004",
+      "text": "Snippet powstaje głównie z treści strony; opis jest jednym z możliwych źródeł.",
+      "location": {
+        "section": "intro (Najważniejsze wnioski)"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Snippets are primarily created from the page content itself.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "uses the meta description HTML element if it might give users a more accurate description",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Key-takeaway bullet restates S1: snippets primarily from page content; meta description sometimes used."
+    },
+    {
+      "id": "C005",
+      "text": "Google nie podaje limitu długości, ale w razie potrzeby przycina snippet, zwykle do szerokości ekranu urządzenia.",
+      "location": {
+        "section": "intro (Najważniejsze wnioski)"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "There's no limit on how long a meta description can be",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "truncated in Google Search results as needed, typically to fit the device width",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Round 2: bullet revised and now matches S1 exactly (no length limit; truncated as needed, typically to device width). Consistent with the body text.",
+      "notes": "Round 1: PARTIALLY VERIFIED (qualifiers 'as needed, typically' missing). Fixed in round-2 text."
+    },
+    {
+      "id": "C006",
+      "text": "Każda strona potrzebuje własnego opisu z konkretnymi informacjami.",
+      "location": {
+        "section": "intro (Najważniejsze wnioski)"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Create unique descriptions for each page on your site",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "news or blog postings can list the author, date of publication, or byline information",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1 section heading 'Create unique descriptions for each page on your site' and its recommendation to include relevant information (author, date, price, manufacturer)."
+    },
+    {
+      "id": "C007",
+      "text": "Tekst pod tytułem w wynikach wyszukiwania to snippet.",
+      "location": {
+        "section": "Skąd Google bierze opis strony w wynikach?"
+      },
+      "kind": "definition",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "A snippet is the description or summary part of search result on Google Search",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1 defines the snippet as the description/summary part of a search result; S1's illustration shows it under the title."
+    },
+    {
+      "id": "C008",
+      "text": "Według dokumentacji Google Search Central Google tworzy go przede wszystkim automatycznie z treści strony (Google: Control your snippets in search results).",
+      "location": {
+        "section": "Skąd Google bierze opis strony w wynikach?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Google primarily uses the content on the page to automatically determine the appropriate snippet.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1: Google primarily uses page content to automatically determine the snippet. Attribution and link are correct."
+    },
+    {
+      "id": "C009",
+      "text": "Meta description jest tylko jednym z możliwych źródeł: Google czasem go używa, jeśli opisuje stronę trafniej niż fragment wzięty z jej treści.",
+      "location": {
+        "section": "Skąd Google bierze opis strony w wynikach?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "use descriptive information in the meta description element when it describes the page better",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "uses the meta description HTML element if it might give users a more accurate description",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1: Google may use the meta description when it describes the page better / more accurately than on-page content."
+    },
+    {
+      "id": "C010",
+      "text": "Ten sam adres może też dostać różne snippety dla różnych zapytań, bo Google dobiera fragment najlepiej pasujący do tego, czego szuka użytkownik.",
+      "location": {
+        "section": "Skąd Google bierze opis strony w wynikach?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Google Search might show different snippets for different searches.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "preview the page content that best relates to a user's specific search",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1: snippets preview the content that best relates to the user's specific search, so different searches may show different snippets. The causal 'bo' is stated by S1 itself ('This means...')."
+    },
+    {
+      "id": "C011",
+      "text": "Inny opis w wynikach niż ten w kodzie strony nie musi więc oznaczać błędu.",
+      "location": {
+        "section": "Skąd Google bierze opis strony w wynikach?"
+      },
+      "kind": "general",
+      "material": false,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Snippets are primarily created from the page content itself.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Google Search might show different snippets for different searches.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Hedged inference ('nie musi') that follows directly from S1: snippets are mainly built from page content and vary by query."
+    },
+    {
+      "id": "C012",
+      "text": "Google nie wyznacza limitu długości opisu.",
+      "location": {
+        "section": "Jak długi powinien być meta description?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "There's no limit on how long a meta description can be",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1 states there is no limit on meta description length."
+    },
+    {
+      "id": "C013",
+      "text": "Dokumentacja mówi wprost, że opis może mieć dowolną długość, a snippet jest w wynikach przycinany w razie potrzeby, zwykle do szerokości ekranu urządzenia (Google Search Central).",
+      "location": {
+        "section": "Jak długi powinien być meta description?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "There's no limit on how long a meta description can be",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "truncated in Google Search results as needed, typically to fit the device width",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Accurate rendering of S1, including the qualifiers 'as needed' and 'typically'."
+    },
+    {
+      "id": "C014",
+      "text": "Jeśli wtyczka SEO w Twoim CMS pokazuje czerwony pasek po przekroczeniu określonej liczby znaków, traktuj to jako sygnał, że koniec tekstu może zostać ucięty.",
+      "location": {
+        "section": "Jak długi powinien być meta description?"
+      },
+      "kind": "advice",
+      "material": false,
+      "status": "PARTIALLY VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "truncated in Google Search results as needed, typically to fit the device width",
+          "supports": "partial"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1 confirms truncation happens as needed (typically device width) but documents no character threshold; CMS plugin thresholds are third-party heuristics not covered by Google. The hedged wording ('może zostać ucięty') does not overstate; no text change required. Non-material editorial advice."
+    },
+    {
+      "id": "C015",
+      "text": "Nie jest to reguła Google.",
+      "location": {
+        "section": "Jak długi powinien być meta description?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "There's no limit on how long a meta description can be",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1: no limit on meta description length, so a character-count threshold is not a Google rule."
+    },
+    {
+      "id": "C016",
+      "text": "Wynika z tego jedna praktyczna zasada: najważniejszą informację umieść na początku. Nawet jeśli telefon utnie końcówkę, użytkownik zobaczy to, co istotne.",
+      "location": {
+        "section": "Jak długi powinien być meta description?"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "truncated in Google Search results as needed, typically to fit the device width",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Presented explicitly as an inference ('Wynika z tego'), not as a Google guideline. The premise (snippet truncated as needed to device width) is verified in S1; front-loading key information follows logically. Not attributed to Google, so not overstated."
+    },
+    {
+      "id": "C017",
+      "text": "W przykładach Google opis złożony z dwóch słów jest oznaczony jako zbyt krótki.",
+      "location": {
+        "section": "Jak długi powinien być meta description?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Bad (too short): <meta name=\"description\" content=\"Mechanical pencil\">",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1 example labelled 'Bad (too short)' is the two-word description 'Mechanical pencil'."
+    },
+    {
+      "id": "C018",
+      "text": "Wytyczne Google sprowadzają się do tego, by opis trafnie streszczał konkretną stronę.",
+      "location": {
+        "section": "Jak napisać dobry meta description?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "create descriptions that accurately describe the specific page",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Make sure your descriptions are truly descriptive.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Fair summary of S1 best practices: descriptions should accurately describe the specific page and be truly descriptive."
+    },
+    {
+      "id": "C019",
+      "text": "Poniżej trzy zasady z dokumentacji.",
+      "location": {
+        "section": "Jak napisać dobry meta description?"
+      },
+      "kind": "general",
+      "material": false,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Create unique descriptions for each page on your site",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Page-specific data is a good candidate for programmatic generation.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "long strings of keywords don't give users a clear idea of the page's content",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "The three H3 subsections (unique descriptions, specific information instead of keyword lists, programmatic generation) each correspond to S1 sections."
+    },
+    {
+      "id": "C020",
+      "text": "Google zaznacza, że identyczne lub podobne opisy na wszystkich stronach serwisu nie są pomocne.",
+      "location": {
+        "section": "Jak napisać dobry meta description?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Identical or similar descriptions on every page of a site aren't helpful",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Near-verbatim rendering of S1 (S1 adds 'when individual pages appear in search results'; no change of meaning)."
+    },
+    {
+      "id": "C021",
+      "text": "Opis całej firmy pasuje do strony głównej i stron zbiorczych, a pozostałe podstrony powinny mieć własne.",
+      "location": {
+        "section": "Jak napisać dobry meta description?"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Use site-level descriptions on the main home page or other aggregation pages",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Round 2: revised sentence now mirrors S1 fully: site-level descriptions on the home page or other aggregation pages, page-level descriptions everywhere else.",
+      "notes": "Round 1 optional precision applied."
+    },
+    {
+      "id": "C022",
+      "text": "Jeśli brakuje Ci czasu na wszystkie, zacznij od najważniejszych adresów, na przykład strony głównej i najpopularniejszych podstron.",
+      "location": {
+        "section": "Jak napisać dobry meta description?"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "create a description for the critical URLs like your home page and popular pages",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Matches S1's prioritisation advice (critical URLs like home page and popular pages)."
+    },
+    {
+      "id": "C023",
+      "text": "Opis zbudowany z długiego ciągu słów kluczowych nie daje użytkownikowi jasnego obrazu strony i według Google rzadziej zostaje pokazany jako snippet.",
+      "location": {
+        "section": "Jak napisać dobry meta description?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "long strings of keywords don't give users a clear idea of the page's content",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "and are less likely to be displayed as a snippet.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1 states both parts: keyword strings don't give a clear idea of the page and are less likely to be displayed as a snippet."
+    },
+    {
+      "id": "C024",
+      "text": "Wpisz konkretne informacje: przy artykule autora i datę publikacji, przy produkcie cenę albo producenta.",
+      "location": {
+        "section": "Jak napisać dobry meta description?"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "news or blog postings can list the author, date of publication, or byline information",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "product pages might have the key bits of information—price, age, manufacturer",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1 lists author/date of publication for articles and price/age/manufacturer for products."
+    },
+    {
+      "id": "C025",
+      "text": "W dużych serwisach opartych na bazie danych, takich jak sklepy z tysiącami produktów, Google uznaje programowe generowanie opisów za właściwe i do niego zachęca.",
+      "location": {
+        "section": "Jak napisać dobry meta description?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "For larger database-driven sites, like product aggregators, hand-written descriptions can be impossible.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "programmatic generation of the descriptions can be appropriate and are encouraged",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1: for larger database-driven sites (example: product aggregators) programmatic generation 'can be appropriate and are encouraged'. 'Shops with thousands of products' is a reasonable instance of database-driven sites; 'can be appropriate' rendered as 'uznaje za właściwe' is a minor softening loss but 'encouraged' is unconditional in S1, so the claim stands."
+    },
+    {
+      "id": "C026",
+      "text": "Google dodaje, że dobre opisy są czytelne dla człowieka i zróżnicowane.",
+      "location": {
+        "section": "Jak napisać dobry meta description?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Good descriptions are human-readable and diverse.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Round 2: sentence revised; now a faithful rendering of S1 ('Good descriptions are human-readable and diverse') without presenting it as the single condition.",
+      "notes": "Round 1: PARTIALLY VERIFIED ('Warunek jest jeden' overstated S1). Fixed in round-2 text."
+    },
+    {
+      "id": "C027",
+      "text": "Dlatego buduj je z danych konkretnej strony, a nie z jednego zdania, w którym zmienia się tylko nazwa produktu.",
+      "location": {
+        "section": "Jak napisać dobry meta description?"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Page-specific data is a good candidate for programmatic generation.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Good descriptions are human-readable and diverse.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S1: page-specific data is a good candidate for programmatic generation; good descriptions are diverse."
+    },
+    {
+      "id": "C028",
+      "text": "Jeśli nie chcesz, żeby Google pokazywał opis tekstowy strony albo jej fragmentu, masz do dyspozycji trzy reguły ze specyfikacji robots meta tag (Google Search Central: robots meta tag):",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "To specify the maximum length for your snippets, use the max-snippet: [number] meta tag.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S2 (whose title covers the robots meta tag and data-nosnippet) documents nosnippet, max-snippet and data-nosnippet; S1 names the same three mechanisms. The article itself correctly says data-nosnippet is an HTML attribute."
+    },
+    {
+      "id": "C029",
+      "text": "`nosnippet` wyłącza snippet tekstowy i podgląd wideo dla strony.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?"
+      },
+      "kind": "definition",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Do not show a text snippet or video preview in the search results",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S2 definition of nosnippet: no text snippet or video preview (S2 adds a static image thumbnail may still be shown; omission not misleading)."
+    },
+    {
+      "id": "C030",
+      "text": "Według specyfikacji blokuje też użycie treści strony jako bezpośredniego wejścia dla AI Overviews i AI Mode.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "prevent the content from being used as a direct input for AI Overviews and AI Mode",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S2 nosnippet: prevents content from being used as a direct input for AI Overviews and AI Mode."
+    },
+    {
+      "id": "C031",
+      "text": "`max-snippet:[liczba]` ogranicza snippet do podanej liczby znaków.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?"
+      },
+      "kind": "definition",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Use a maximum of [number] characters as a textual snippet for this search result.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S2: use a maximum of [number] characters as a textual snippet."
+    },
+    {
+      "id": "C032",
+      "text": "Wartość 0 działa jak `nosnippet`, a -1 oznacza, że długość wybiera Google.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?"
+      },
+      "kind": "definition",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "0: No snippet is to be shown. Equivalent to nosnippet.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "-1: Google will choose the snippet length that it believes is most effective",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S2 special values: 0 = equivalent to nosnippet; -1 = Google chooses the snippet length."
+    },
+    {
+      "id": "C033",
+      "text": "`data-nosnippet` to atrybut HTML, którym wykluczasz fragment strony.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?"
+      },
+      "kind": "definition",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "You can designate textual parts of an HTML page not to be used as a snippet.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S2: textual parts of an HTML page can be designated not to be used as a snippet via the data-nosnippet attribute."
+    },
+    {
+      "id": "C034",
+      "text": "Działa tylko na elementach `span`, `div` i `section`.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?"
+      },
+      "kind": "definition",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "with the data-nosnippet HTML attribute on span, div, and section elements.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "<!-- NOT VALID: not a span, div, or section -->",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S2 lists span, div and section and marks other elements as 'NOT VALID'; custom elements must be wrapped in div/span/section. 'tylko' is supported."
+    },
+    {
+      "id": "C035",
+      "text": "Gdy strona ma jednocześnie `max-snippet` i `nosnippet`, Google stosuje regułę bardziej restrykcyjną, czyli `nosnippet`.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "if a page has both max-snippet:50 and nosnippet rules, the nosnippet rule will apply.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "In the case of conflicting robots rules, the more restrictive rule applies.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "S2 conflicting-rules paragraph, with exactly this example."
+    },
+    {
+      "id": "C036",
+      "text": "Wyłączenie snippetu ma swoją cenę: wynik bez opisu mówi użytkownikowi mniej o stronie, więc używaj tych reguł tylko z konkretnego powodu.",
+      "location": {
+        "section": "Jak ograniczyć albo wyłączyć snippet?"
+      },
+      "kind": "advice",
+      "material": false,
+      "status": "PARTIALLY VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "preview the page content that best relates to a user's specific search",
+          "supports": "partial"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Editorial advice. S1 confirms the snippet's role is to preview relevant page content, so a result without one shows less; Google does not itself recommend restricting use of these rules. Wording makes no CTR/ranking claim and does not overstate; no change required."
+    },
+    {
+      "id": "C037",
+      "text": "Przed publikacją odpowiedz na pięć pytań. Każde wynika z wytycznych Google opisanych wyżej:",
+      "location": {
+        "section": "Checklista przed publikacją opisu"
+      },
+      "kind": "third_party_statement",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Identical or similar descriptions on every page of a site aren't helpful",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "truncated in Google Search results as needed, typically to fit the device width",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "news or blog postings can list the author, date of publication, or byline information",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Better (specific and detailed):",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Use a maximum of [number] characters as a textual snippet for this search result.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Round 2: five questions listed (count correct). Q1, Q3, Q4 restate S1 best practices; Q2 follows from S1's documented truncation; Q5 from the S2 rules described in the article. With Q4 revised, no question conflicts with the sources.",
+      "notes": "Round 1: PARTIALLY VERIFIED because of old Q4. Resolved."
+    },
+    {
+      "id": "C038",
+      "text": "Czy opis dotyczy tej konkretnej strony i różni się od opisów innych podstron?",
+      "location": {
+        "section": "Checklista przed publikacją opisu"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Identical or similar descriptions on every page of a site aren't helpful",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "create descriptions that accurately describe the specific page",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Matches S1 guidance on unique, page-specific descriptions."
+    },
+    {
+      "id": "C039",
+      "text": "Czy najważniejsza informacja jest na początku, na wypadek przycięcia?",
+      "location": {
+        "section": "Checklista przed publikacją opisu"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "truncated in Google Search results as needed, typically to fit the device width",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Derived from S1's truncation statement (see C016)."
+    },
+    {
+      "id": "C040",
+      "text": "Czy zawiera konkretne informacje (autor, data, cena, producent), a nie listę fraz?",
+      "location": {
+        "section": "Checklista przed publikacją opisu"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "news or blog postings can list the author, date of publication, or byline information",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "product pages might have the key bits of information—price, age, manufacturer",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "long strings of keywords don't give users a clear idea of the page's content",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Matches S1 on relevant information and keyword strings."
+    },
+    {
+      "id": "C041",
+      "text": "Czy opis jest konkretny i wystarczająco szczegółowy, a nie ogranicza się do dwóch ogólnych słów?",
+      "location": {
+        "section": "Checklista przed publikacją opisu"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Bad (too short): <meta name=\"description\" content=\"Mechanical pencil\">",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/appearance/snippet",
+          "title": "Control your snippets in search results",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-04-20",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Better (specific and detailed):",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "Round 2: question revised. S1 marks the two-word 'Mechanical pencil' as 'Bad (too short)' and the improved version as 'Better (specific and detailed)'. No longer requires sentence format, so it agrees with S1 ('doesn't just have to be in sentence format') and with the article's attribute-list product template.",
+      "notes": "Round 1: CONTRADICTED (required 'pełnym zdaniem'). Fixed in round-2 text."
+    },
+    {
+      "id": "C042",
+      "text": "Czy reguły `nosnippet`, `max-snippet` lub `data-nosnippet` nie ograniczają snippetu bez powodu?",
+      "location": {
+        "section": "Checklista przed publikacją opisu"
+      },
+      "kind": "advice",
+      "material": true,
+      "status": "VERIFIED",
+      "sources": [
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Do not show a text snippet or video preview in the search results",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "Use a maximum of [number] characters as a textual snippet for this search result.",
+          "supports": "full"
+        },
+        {
+          "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag",
+          "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+          "publisher": "Google Search Central",
+          "source_type": "primary",
+          "published": "2026-03-24",
+          "accessed": "2026-12-08",
+          "evidence_quote": "You can designate textual parts of an HTML page not to be used as a snippet.",
+          "supports": "full"
+        }
+      ],
+      "verified_at": "2026-12-08",
+      "justification": "The three rules and their restricting effect are documented in S2; checking them is a sound QA step."
+    },
+    {
+      "id": "C043",
+      "text": "Przy kilkuset opisach ręczna kontrola zajmuje dużo czasu.",
+      "location": {
+        "section": "Checklista przed publikacją opisu"
+      },
+      "kind": "general",
+      "material": false,
+      "status": "UNVERIFIED",
+      "sources": [],
+      "verified_at": "2026-12-08",
+      "justification": "Round 2: softened wording. Still an unsourced editorial judgment leading into the CTA (no source measures this), so status stays UNVERIFIED. Non-material, makes no claim about Google and no promise of results; acceptable as opinion. Following sentence ('Możesz wtedy sprawdzić je hurtowo...') is a non-material CTA suggestion."
+    }
+  ],
+  "cross_section_contradictions": [
+    {
+      "description": "Checklist question 4 required the description to be 'pełnym zdaniem', while section 'Konkretne informacje zamiast listy słów kluczowych' offers a product template that is an attribute list, not a sentence (and S1 explicitly allows non-sentence descriptions).",
+      "resolved": true,
+      "resolution": "Round 2: question 4 now reads 'Czy opis jest konkretny i wystarczająco szczegółowy, a nie ogranicza się do dwóch ogólnych słów?' (C041 VERIFIED). No sentence-format requirement remains; consistent with the template and S1.",
+      "locations": [
+        "Checklista przed publikacją opisu",
+        "Jak napisać dobry meta description? / Konkretne informacje zamiast listy słów kluczowych"
+      ]
+    },
+    {
+      "description": "Key-takeaway bullet 'przycina snippet do szerokości ekranu' dropped the qualifiers 'w razie potrzeby, zwykle' that the body ('Jak długi powinien być meta description?') includes.",
+      "resolved": true,
+      "resolution": "Round 2: bullet now reads '...w razie potrzeby przycina snippet, zwykle do szerokości ekranu urządzenia.' (C005 VERIFIED), matching the body and S1.",
+      "locations": [
+        "intro (Najważniejsze wnioski)",
+        "Jak długi powinien być meta description?"
+      ]
+    }
+  ],
+  "faq_consistency": [],
+  "harmful_advice": [],
+  "causal_claims_flagged": []
+}

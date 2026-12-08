@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "blockers": [
+    "visuals produced before the content audit passed — regenerate after audit (stage order)"
+  ],
+  "warnings": [],
+  "count": 1,
+  "meta": {
+    "agent": "visual-content-agent",
+    "run_id": "run",
+    "created_at": "2026-12-08T14:34:01+00:00",
+    "status": "BLOCKED",
+    "inputs": [],
+    "blockers": [],
+    "data_gaps": []
+  }
+}

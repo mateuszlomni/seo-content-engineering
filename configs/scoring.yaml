@@ -1,0 +1,28 @@
+# Content Quality Score — internal editorial metric (NOT a Google score).
+# Weights must sum to 100. Enforced by `seo.py score`.
+threshold: 90
+max_repair_cycles: 3
+
+dimensions:
+  search_intent:      {max: 15, label: "Zgodność z intencją wyszukiwania"}
+  credibility:        {max: 20, label: "Wiarygodność merytoryczna"}
+  information_gain:   {max: 15, label: "Information Gain"}
+  completeness:       {max: 10, label: "Kompletność tematyczna"}
+  eeat:               {max: 10, label: "E-E-A-T"}
+  readability:        {max: 10, label: "Czytelność"}
+  semantic_seo:       {max: 5,  label: "Semantic SEO"}
+  internal_linking:   {max: 5,  label: "Linkowanie wewnętrzne"}
+  technical_seo:      {max: 5,  label: "Technical SEO"}
+  aeo_geo:            {max: 5,  label: "AEO/GEO"}
+
+# Machine-signal caps: an auditor score cannot exceed these when the
+# corresponding automated check failed. Prevents score inflation.
+caps:
+  credibility_if_ledger_blocked: 10
+  readability_if_banned_phrases: 7
+  technical_seo_if_technical_fail: 2
+  internal_linking_if_below_min_links: 2
+  information_gain_if_no_ig_elements: 7
+
+# Critical issue types block publication regardless of score.
+critical_issue_types: [factual, legal, technical, safety, cannibalization]

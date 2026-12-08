@@ -1,0 +1,119 @@
+schema_version: 1
+project_id: demo-agencja
+brand:
+  name: Demo Agencja SEO (fikcyjna)
+  domain: https://www.demo-agencja.example
+  industry: usługi SEO / content marketing
+  description: Fikcyjna agencja używana wyłącznie do demonstracji systemu. Wszystkie
+    dane firmowe są nieznane.
+  author_profiles: []
+market:
+  country: PL
+  language: pl
+  locale: pl-PL
+  currency: PLN
+  additional_markets: []
+audience:
+  description: Właściciele małych firm i marketerzy, którzy sami edytują strony w
+    CMS.
+  personas:
+  - id: marketer
+    description: Marketer w MŚP, edytuje treści w WordPressie
+    pains:
+    - nie wie, co Google pokaże w wynikach
+    goals:
+    - lepszy opis strony w wynikach wyszukiwania
+    buying_stage:
+    - awareness
+    - consideration
+business:
+  goals:
+  - Zapytania o audyt SEO
+  products_services:
+  - name: Audyt SEO
+    url: https://www.demo-agencja.example/uslugi/audyt-seo/
+    priority: high
+  conversion:
+    primary_cta: Zamów audyt SEO
+    allowed_cta_types:
+    - service_link
+    - contact_form
+    max_ctas_per_article: 1
+    tracking_requirements: Linki CTA z parametrem utm_content=article-cta
+voice:
+  tone: rzeczowy, praktyczny
+  person: 2nd_person_informal
+  reading_level: general
+  terminology: {}
+  forbidden_phrases:
+  - najlepsza agencja
+  style_notes:
+  - Przykłady kodu HTML w blokach kodu.
+competitors: []
+legal:
+  regulated_topics: []
+  disclaimers: []
+  claims_rules:
+  - Nie obiecywać pozycji ani ruchu.
+  requires_legal_review: false
+content_risk:
+  level: medium
+  max_source_age_months: 36
+  require_primary_sources: true
+  require_expert_review: false
+sources:
+  preferred_domains:
+  - developers.google.com
+  disallowed_domains: []
+  internal_data: []
+data_sources:
+  sitemap_url: https://www.demo-agencja.example/sitemap.xml
+  gsc_property: ''
+  ga4_property_id: ''
+  screaming_frog_export: ''
+  manual_serp_dir: ''
+integrations:
+  gsc:
+    enabled: false
+  ga4:
+    enabled: false
+  dataforseo:
+    enabled: false
+  semrush:
+    enabled: false
+  ahrefs:
+    enabled: false
+  firecrawl:
+    enabled: false
+  screaming_frog:
+    enabled: false
+  cms:
+    type: markdown
+    output_dir: output/
+    wordpress_url: ''
+    prestashop_url: ''
+publication:
+  allow_auto_publish: false
+  default_status: draft
+  require_final_human_approval: true
+  approvers:
+  - Właściciel demo
+  min_internal_links: 2
+  max_internal_links: 12
+  structured_data:
+  - Article
+  - BreadcrumbList
+quality:
+  min_score: 90
+  max_repair_cycles: 3
+  max_keyword_density: 0.025
+  language_lint_level: strict
+monitoring:
+  checkpoints_days:
+  - 7
+  - 14
+  - 30
+  - 60
+  - 90
+  baseline_days: 28
+  ai_visibility_prompts: []

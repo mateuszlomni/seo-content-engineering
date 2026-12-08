@@ -1,0 +1,32 @@
+{
+  "url": "https://www.example.com/blog/<slug>/",
+  "slug": "<slug>",
+  "title": "<title z briefu>",
+  "meta_description": "<meta description z briefu>",
+  "canonical": "https://www.example.com/blog/<slug>/",
+  "robots": "index,follow",
+  "lang": "pl",
+  "is_update": false,
+  "open_graph": {
+    "title": "<og:title>",
+    "description": "<og:description>",
+    "image": "https://www.example.com/img/<plik>.png",
+    "url": "https://www.example.com/blog/<slug>/",
+    "type": "article"
+  },
+  "structured_data": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "headline": "<H1>",
+      "author": {"@type": "Person", "name": "<prawdziwy autor z configu>", "url": "<bio_url>"},
+      "datePublished": "YYYY-MM-DD",
+      "dateModified": "YYYY-MM-DD",
+      "publisher": {"@type": "Organization", "name": "<marka>"}
+    }
+  ],
+  "hreflang": [],
+  "images": [
+    {"src": "https://www.example.com/img/<opisowa-nazwa>.png", "alt": "<opis treści i wniosku>", "width": 1200, "height": 675}
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Run state",
+  "type": "object",
+  "required": ["schema_version", "run_id", "project_id", "mode", "topic", "stages", "gates", "repair_cycles", "history"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "run_id": {"type": "string", "minLength": 1},
+    "project_id": {"type": "string"},
+    "mode": {"enum": ["NEW_ARTICLE", "CONTENT_UPDATE", "CONTENT_AUDIT", "CONTENT_GAP", "TOPICAL_MAP", "CONTENT_RECOVERY",
+                      "CANNIBALIZATION", "AI_VISIBILITY_AUDIT", "INTERNAL_LINKING", "INTERNATIONAL_SEO"]},
+    "topic": {"type": "string"},
+    "config_path": {"type": "string"},
+    "stages": {"type": "object", "additionalProperties": {
+      "type": "object", "required": ["status"],
+      "properties": {"status": {"enum": ["pending", "in_progress", "done", "blocked", "needs_human", "skipped"]}}}},
+    "gates": {"type": "object", "additionalProperties": {
+      "type": "object", "required": ["kind", "at"],
+      "properties": {"kind": {"enum": ["human", "simulated_demo", "machine"]}}}},
+    "repair_cycles": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+    "repair_keys": {"type": "object", "additionalProperties": {"type": "string"}},
+    "history": {"type": "array", "items": {"type": "object", "required": ["at", "event"]}}
+  }
+}

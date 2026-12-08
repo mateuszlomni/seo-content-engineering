@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "risk_level": "medium",
+  "status_counts": {
+    "VERIFIED": 40,
+    "PARTIALLY VERIFIED": 2,
+    "UNVERIFIED": 1,
+    "OUTDATED": 0,
+    "CONTRADICTED": 0
+  },
+  "blockers": [],
+  "warnings": [],
+  "uncovered_sentences": [],
+  "links": null,
+  "meta": {
+    "agent": "validate-ledger",
+    "run_id": "run",
+    "created_at": "2026-12-08T14:29:34+00:00",
+    "status": "OK",
+    "inputs": [],
+    "blockers": [],
+    "data_gaps": []
+  }
+}

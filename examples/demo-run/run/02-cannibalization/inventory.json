@@ -1,0 +1,92 @@
+{
+  "meta": {
+    "agent": "cannibalization-agent",
+    "run_id": "run",
+    "created_at": "2026-12-08T14:21:05+00:00",
+    "status": "OK",
+    "inputs": [],
+    "blockers": [],
+    "data_gaps": []
+  },
+  "source": "examples/demo-project/site/sitemap.xml",
+  "count": 4,
+  "pages": [
+    {
+      "url": "https://www.demo-agencja.example/blog/meta-tagi-seo/",
+      "lastmod": null,
+      "page_type": "article",
+      "title": "Meta tagi w SEO – przegląd | Demo Agencja",
+      "h1": [
+        "Meta tagi w SEO – przegląd"
+      ],
+      "h2": [
+        "Tag title",
+        "Meta description",
+        "Meta robots",
+        "Meta viewport"
+      ],
+      "fetched": true,
+      "canonical": "https://www.demo-agencja.example/blog/meta-tagi-seo/",
+      "robots": null,
+      "lang": "pl",
+      "meta_description": "Przegląd meta tagów: title, description, robots, viewport.",
+      "hreflang": []
+    },
+    {
+      "url": "https://www.demo-agencja.example/blog/jak-napisac-title/",
+      "lastmod": null,
+      "page_type": "article",
+      "title": "Jak napisać tag title | Demo Agencja",
+      "h1": [
+        "Jak napisać tag title"
+      ],
+      "h2": [
+        "Jak Google tworzy linki tytułowe",
+        "Unikalne tytuły"
+      ],
+      "fetched": true,
+      "canonical": "https://www.demo-agencja.example/blog/jak-napisac-title/",
+      "robots": null,
+      "lang": "pl",
+      "meta_description": "Jak napisać tytuł strony, który Google pokaże w wynikach.",
+      "hreflang": []
+    },
+    {
+      "url": "https://www.demo-agencja.example/blog/dane-strukturalne/",
+      "lastmod": null,
+      "page_type": "article",
+      "title": "Dane strukturalne – wprowadzenie | Demo Agencja",
+      "h1": [
+        "Dane strukturalne – wprowadzenie"
+      ],
+      "h2": [
+        "JSON-LD",
+        "Wyniki z elementami rozszerzonymi"
+      ],
+      "fetched": true,
+      "canonical": "https://www.demo-agencja.example/blog/dane-strukturalne/",
+      "robots": null,
+      "lang": "pl",
+      "meta_description": "Czym są dane strukturalne i kiedy je wdrażać.",
+      "hreflang": []
+    },
+    {
+      "url": "https://www.demo-agencja.example/uslugi/audyt-seo/",
+      "lastmod": null,
+      "page_type": "service",
+      "title": "Audyt SEO | Demo Agencja",
+      "h1": [
+        "Audyt SEO"
+      ],
+      "h2": [
+        "Zakres audytu"
+      ],
+      "fetched": true,
+      "canonical": "https://www.demo-agencja.example/uslugi/audyt-seo/",
+      "robots": null,
+      "lang": "pl",
+      "meta_description": "Audyt SEO serwisu.",
+      "hreflang": []
+    }
+  ]
+}

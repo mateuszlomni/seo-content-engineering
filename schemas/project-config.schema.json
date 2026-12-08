@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "project.config.yaml",
+  "type": "object",
+  "required": ["schema_version", "project_id", "brand", "market", "audience", "business", "voice",
+               "competitors", "legal", "content_risk", "sources", "data_sources", "integrations",
+               "publication", "quality", "monitoring"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{1,62}$"},
+    "brand": {
+      "type": "object",
+      "required": ["name", "domain", "industry"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "domain": {"type": "string", "pattern": "^https://[^/]+[^/]$"},
+        "industry": {"type": "string", "minLength": 2},
+        "description": {"type": "string"},
+        "author_profiles": {"type": "array", "items": {
+          "type": "object", "required": ["name", "role"],
+          "properties": {"name": {"type": "string"}, "role": {"type": "string"},
+                         "bio_url": {"type": "string"}, "credentials": {"type": "string"}}}}
+      }
+    },
+    "market": {
+      "type": "object",
+      "required": ["country", "language", "locale"],
+      "properties": {
+        "country": {"type": "string", "pattern": "^[A-Z]{2}$"},
+        "language": {"type": "string", "pattern": "^[a-z]{2}$"},
+        "locale": {"type": "string", "pattern": "^[a-z]{2}-[A-Z]{2}$"},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "additional_markets": {"type": "array", "items": {
+          "type": "object", "required": ["country", "language", "locale"],
+          "properties": {"country": {"type": "string", "pattern": "^[A-Z]{2}$"},
+                         "language": {"type": "string", "pattern": "^[a-z]{2}$"},
+                         "locale": {"type": "string"}, "url_prefix": {"type": "string"}}}}
+      }
+    },
+    "audience": {
+      "type": "object", "required": ["description", "personas"],
+      "properties": {
+        "description": {"type": "string"},
+        "personas": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "required": ["id", "description"],
+          "properties": {"id": {"type": "string"}, "description": {"type": "string"},
+                         "pains": {"type": "array"}, "goals": {"type": "array"},
+                         "buying_stage": {"type": "array", "items": {"enum": ["awareness", "consideration", "decision", "retention"]}}}}}
+      }
+    },
+    "business": {
+      "type": "object", "required": ["goals", "products_services", "conversion"],
+      "properties": {
+        "goals": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "products_services": {"type": "array", "items": {
+          "type": "object", "required": ["name"],
+          "properties": {"name": {"type": "string"}, "url": {"type": "string"},
+                         "priority": {"enum": ["high", "medium", "low"]}}}},
+        "conversion": {"type": "object", "properties": {
+          "primary_cta": {"type": "string"},
+          "allowed_cta_types": {"type": "array"},
+          "max_ctas_per_article": {"type": "integer", "minimum": 0, "maximum": 10}}}
+      }
+    },
+    "voice": {
+      "type": "object", "required": ["tone"],
+      "properties": {
+        "tone": {"type": "string"},
+        "person": {"enum": ["1st_person_plural", "2nd_person_formal", "2nd_person_informal", "impersonal"]},
+        "reading_level": {"enum": ["general", "professional", "expert"]},
+        "terminology": {"type": "object"},
+        "forbidden_phrases": {"type": "array", "items": {"type": "string"}},
+        "style_notes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "competitors": {"type": "array", "items": {
+      "type": "object", "required": ["name", "domain"],
+      "properties": {"name": {"type": "string"}, "domain": {"type": "string", "pattern": "^https?://"}}}},
+    "legal": {"type": "object", "properties": {
+      "regulated_topics": {"type": "array"},
+      "disclaimers": {"type": "array"},
+      "claims_rules": {"type": "array"},
+      "requires_legal_review": {"type": "boolean"}}},
+    "content_risk": {
+      "type": "object", "required": ["level"],
+      "properties": {
+        "level": {"enum": ["low", "medium", "high", "ymyl"]},
+        "max_source_age_months": {"type": "integer", "minimum": 1},
+        "require_primary_sources": {"type": "boolean"},
+        "require_expert_review": {"type": "boolean"}
+      }
+    },
+    "sources": {"type": "object", "properties": {
+      "preferred_domains": {"type": "array"}, "disallowed_domains": {"type": "array"},
+      "internal_data": {"type": "array"}}},
+    "data_sources": {"type": "object"},
+    "integrations": {"type": "object", "required": ["cms"], "properties": {
+      "cms": {"type": "object", "required": ["type"], "properties": {
+        "type": {"enum": ["markdown", "mdx", "nextjs", "wordpress", "prestashop", "none"]}}}}},
+    "publication": {
+      "type": "object",
+      "required": ["allow_auto_publish", "default_status", "require_final_human_approval"],
+      "properties": {
+        "allow_auto_publish": {"type": "boolean"},
+        "default_status": {"enum": ["draft", "pending", "private"]},
+        "require_final_human_approval": {"type": "boolean"},
+        "approvers": {"type": "array"},
+        "min_internal_links": {"type": "integer", "minimum": 0},
+        "max_internal_links": {"type": "integer", "minimum": 0},
+        "structured_data": {"type": "array"}
+      }
+    },
+    "quality": {"type": "object", "properties": {
+      "min_score": {"type": "integer", "minimum": 90, "maximum": 100},
+      "max_repair_cycles": {"type": "integer", "minimum": 0, "maximum": 3},
+      "max_keyword_density": {"type": "number", "minimum": 0, "maximum": 0.1},
+      "language_lint_level": {"enum": ["strict", "normal"]}}},
+    "monitoring": {"type": "object", "properties": {
+      "checkpoints_days": {"type": "array", "items": {"type": "integer", "minimum": 1}},
+      "baseline_days": {"type": "integer", "minimum": 7}}}
+  }
+}

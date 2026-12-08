@@ -1,0 +1,34 @@
+{
+  "status": "BLOCKED",
+  "article_sha256": "ece1cf58159ef4caa687109b51d7b6e5c632b71dacde387cf94381c022706b3d",
+  "blockers": [
+    "audit: score 65.0 not accepted (Content Quality Score 65.0 < 90)",
+    "audit: audit_passed gate not granted",
+    "visuals: visuals produced before the content audit passed — regenerate after audit (stage order)"
+  ],
+  "warnings": [
+    "technical: eeat_author — no named person as author (project has no author_profiles) — E-E-A-T 'Who' is weaker; ask the owner for a real author"
+  ],
+  "pending_production": [
+    "broken_links: python scripts/seo.py check-links --file 05-draft/article.md",
+    "structured_data_rich_results_test: https://search.google.com/test/rich-results and https://validator.schema.org",
+    "rendered_output: re-run with --html <rendered page>",
+    "indexability_gsc: GSC URL Inspection API (seo.py integrations gsc-inspect) after publication",
+    "robots_txt_allows: fetch https://<domain>/robots.txt and test the URL",
+    "sitemap_inclusion: confirm the URL appears in sitemap.xml after publication",
+    "javascript_rendering: URL Inspection > view rendered HTML; main content must be in rendered DOM",
+    "core_web_vitals: PageSpeed Insights / CrUX field data after enough traffic; check heavy embeds, image sizes",
+    "http_status_200: curl -I the final URL; no redirect chains"
+  ],
+  "demo_mode": true,
+  "checked_at": "2026-12-08T14:34:01+00:00",
+  "meta": {
+    "agent": "publication-validator",
+    "run_id": "run",
+    "created_at": "2026-12-08T14:34:01+00:00",
+    "status": "BLOCKED",
+    "inputs": [],
+    "blockers": [],
+    "data_gaps": []
+  }
+}

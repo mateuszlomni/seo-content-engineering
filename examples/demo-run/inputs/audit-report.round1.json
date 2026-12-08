@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "agent": "independent-content-auditor",
+    "run_id": "run",
+    "status": "OK",
+    "created_at": "2026-12-08",
+    "inputs": [
+      "07-audit/packet/article.md",
+      "07-audit/packet/brief.json",
+      "07-audit/packet/project-rules.json",
+      "07-audit/packet/sources/serp.json",
+      "07-audit/packet/sources/site-inventory.json",
+      "07-audit/packet/sources/source-urls.json",
+      "https://developers.google.com/search/docs/appearance/snippet (fetched 2026-12-08)",
+      "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag (fetched 2026-12-08)"
+    ],
+    "data_gaps": [
+      "SERP/TOP10 unavailable: intent and information gain vs TOP10 could not be benchmarked against real competitors",
+      "Content of the existing /blog/meta-tagi-seo/ page not in packet: cannibalization judged from inventory title/H1 and brief only",
+      "Rendered page (HTML head, schema, byline, publish date) not in packet: technical SEO judged from text and brief metadata only"
+    ]
+  },
+  "auditor": {
+    "method": "claude-code-subagent-fresh-context",
+    "model": "claude-opus-5-5",
+    "received_self_assessment": false,
+    "packet_sha256": "ed2d724b4f179972fe492692e4052c750786bce93142ecde7c42bf3ba64d916c"
+  },
+  "article_sha256": "ece1cf58159ef4caa687109b51d7b6e5c632b71dacde387cf94381c022706b3d",
+  "scores": {
+    "search_intent": {
+      "score": 11,
+      "justification": "The first paragraph answers the main practical question (Google decides; write a concise, specific summary) and the H2s follow the how-to modifiers from the brief. But for the bare head term 'meta description' the article never gives a plain definition (an HTML <meta name=\"description\"> element in <head>), never shows where/how to set it (the persona edits in WordPress), and skips the common 'does it affect rankings' question. Intent is inferred only: SERP data was unavailable, so the format (guide vs definition vs tool-style answer) is unvalidated. Deductions: partial definition (-2), persona-specific how-to missing (-2).",
+      "evidence": [
+        "L3: \"Meta description to opis strony, który proponujesz Google, ale to nie Ty decydujesz, czy trafi do wyników.\" (no HTML definition)",
+        "L16: \"Jak ten znacznik ma się do pozostałych elementów sekcji head\" - the only hint that it is a head tag",
+        "No section on adding the tag in WordPress/Yoast/Rank Math, although project-rules persona = 'Marketer w MŚP, edytuje treści w WordPressie'",
+        "sources/serp.json: availability UNAVAILABLE; brief.primary_intent.evidence: 'do weryfikacji, gdy będzie zrzut SERP'"
+      ]
+    },
+    "credibility": {
+      "score": 16,
+      "justification": "I checked every substantive claim against both Google Search Central pages: snippet primarily from page content, different snippets per query, no length limit / truncation to device width, unique descriptions, keyword strings less likely shown, programmatic generation 'appropriate and encouraged', 'Mechanical pencil.' as the too-short example, nosnippet incl. AI Overviews/AI Mode, max-snippet 0/-1, data-nosnippet on span/div/section, and the more-restrictive-rule precedence. All are correct. Deductions for overstatement and framing: the lead turns Google's hedged 'sometimes uses ... if it might give users a more accurate description' into a deterministic condition (-2). The checklist claims every item comes from Google's guidelines, but item 2 (put key info first) is the author's inference and item 4 literalises one example (-1). max-snippet is described only as a character cap, omitting that the source says it also limits direct input to AI Overviews/AI Mode and does not affect image/video previews, which leaves an asymmetric picture next to the nosnippet bullet (-1). No sources are weak, but the article gives no access or update date for documentation that changes often.",
+      "evidence": [
+        "L3: \"a Twój opis wykorzystuje wtedy, gdy trafniej streszcza stronę\" vs S1: \"sometimes uses the meta description ... if it might give users a more accurate description\"",
+        "L63: \"Każde wynika z wytycznych Google opisanych wyżej\" while L24 admits item 2 is derived: \"Wynika z tego jedna praktyczna zasada\"",
+        "L51: \"`max-snippet:[liczba]` ogranicza snippet do podanej liczby znaków\" (S2 also: limits direct input for AI Overviews and AI Mode; does not affect image or video previews)",
+        "L44: \"Google uznaje programowe generowanie opisów za właściwe i do niego zachęca\" - verified against S1 ('appropriate and are encouraged')",
+        "L59: precedence max-snippet + nosnippet -> nosnippet - verified against S2"
+      ]
+    },
+    "information_gain": {
+      "score": 5,
+      "justification": "The article is essentially a faithful Polish paraphrase of two Google Search Central pages, rearranged. The 'IG elements' claimed in the brief are a checklist that restates the same guidelines as yes/no questions and a 'synthesis' of two pages from the same publisher. Neither adds knowledge a reader would not get by reading Google's snippet page, which already has good/bad examples, more of them than the article. The only original touches are one product-description template, the remark about CMS plugin red bars, and the AI Overviews note. The one real IG item in the brief (agency CTR case study) was not delivered (status needs_owner). There are no own data, no tests of how often Google rewrites descriptions, no before/after examples and no Polish-market examples. This is below the 7-point synthesis cap.",
+      "evidence": [
+        "L28: \"Poniżej trzy zasady z dokumentacji.\" - section explicitly restates docs",
+        "L63-69: checklist items mirror S1/S2 points one-to-one",
+        "L39: single template \"Kosiarka akumulatorowa [model]: szerokość koszenia [cm] ...\" - the only original example",
+        "brief.information_gain[2]: case_study 'Dane CTR przed/po' status needs_owner - absent from article"
+      ]
+    },
+    "completeness": {
+      "score": 6,
+      "justification": "All questions in the brief outline are answered at least briefly. Natural follow-up questions for 'meta description' are missing: how and where to add or edit it (HTML head placement, WordPress SEO plugins); whether it affects rankings, which is also listed as a brief risk and never addressed for the reader; how to see what Google currently shows for a page; good-vs-bad example pairs (the brief's meta description promises 'przykłady' but only one template is given); and how to write descriptions for category/blog pages. The proposed V1 comparison table for snippet rules was not delivered. The guidance on large-scale generation is two sentences, with no method beyond 'build from page data'.",
+      "evidence": [
+        "Brief meta_description: \"Długość, zasady pisania, przykłady i reguły nosnippet\" - article has one template (L39), no good/bad pair",
+        "No mention of ranking impact anywhere in article (brief.risks[0] concerns it)",
+        "L44: \"Dlatego buduj je z danych konkretnej strony\" - the whole 'thousands of products' answer",
+        "brief.visuals_proposed V1 table (section kontrola) - section L46-59 uses a bullet list instead"
+      ]
+    },
+    "eeat": {
+      "score": 4,
+      "justification": "There is no named author, reviewer, bio or credentials; project-rules author_profiles is empty and the brand is fictional with 'all company data unknown'. There is no first-hand experience (no client example, screenshot or test) and no 'how this was produced' note. Trust is supported only by linking primary Google sources and avoiding ranking or traffic promises. Deductions: no author (-4), no experience or evidence of expertise (-2).",
+      "evidence": [
+        "project-rules.brand.author_profiles: []",
+        "brief.owner_questions: 'Kto jest autorem artykułu (prawdziwa osoba z bio)?' answer null",
+        "Article has no byline, no 'z naszego doświadczenia' passage with proof; all authority borrowed: L12 \"Według dokumentacji Google Search Central\"",
+        "Positive: no ranking promises anywhere; links to S1/S2 at L12, L20, L48"
+      ]
+    },
+    "readability": {
+      "score": 8,
+      "justification": "The Polish is clear and in the required informal second person. Paragraphs are short, the headings are questions, code sits in code blocks and no forbidden phrase appears. Several calques and jargon terms would trip up a non-technical SME marketer: 'bezpośredniego wejścia dla AI Overviews i AI Mode', 'strony zbiorcze', 'programowe generowanie', 'reguły ze specyfikacji robots meta tag'. None of them is explained. Checklist item 4 is clumsy and near-tautological.",
+      "evidence": [
+        "L50: \"blokuje też użycie treści strony jako bezpośredniego wejścia dla AI Overviews i AI Mode\"",
+        "L32: \"pasuje do strony głównej i stron zbiorczych\"",
+        "L68: \"Czy opis jest konkretny i wystarczająco szczegółowy, a nie ogranicza się do dwóch ogólnych słów?\"",
+        "Positive: L5-8 key-takeaways box; short paragraphs throughout"
+      ]
+    },
+    "semantic_seo": {
+      "score": 4,
+      "justification": "The core entities from the brief are named and related correctly: snippet, nosnippet, max-snippet, data-nosnippet, Google Search Central, plus AI Overviews/AI Mode and the CMS. Natural variants ('opis strony', 'snippet', 'długość') appear without stuffing. Related entities the persona would expect are missing: title tag in the SERP context (only linked), CTR, Search Console, WordPress SEO plugins by name, og:description and 'wynik wyszukiwania/SERP'.",
+      "evidence": [
+        "L50-52: nosnippet / max-snippet / data-nosnippet defined",
+        "H2 L18: \"Jak długi powinien być meta description?\" - natural variant of 'długość meta description'",
+        "L22: \"wtyczka SEO w Twoim CMS\" - generic, no named WordPress plugin despite persona"
+      ]
+    },
+    "internal_linking": {
+      "score": 4,
+      "justification": "There are three contextual internal links with descriptive anchors, within the 2-12 limit and matching the brief and site inventory: the meta-tags overview, the title article and the SEO audit service. The CTA is weak: the audit is mentioned as a by-the-way example ('na przykład w ramach audytu SEO') rather than the brief's explicit 'Zamów audyt SEO', and it tells the reader nothing about what the audit checks for descriptions. The brief requires the reverse link from /blog/meta-tagi-seo/ to mitigate cannibalization, which cannot be verified from the article.",
+      "evidence": [
+        "L16: [przeglądzie meta tagów](https://www.demo-agencja.example/blog/meta-tagi-seo/)",
+        "L28: [jak napisać tag title](https://www.demo-agencja.example/blog/jak-napisac-title/)",
+        "L71: \"na przykład w ramach [audytu SEO](https://www.demo-agencja.example/uslugi/audyt-seo/)\" vs brief.ctas: \"Zamów audyt SEO\""
+      ]
+    },
+    "technical_seo": {
+      "score": 3,
+      "justification": "The heading hierarchy is correct: one H1, H2 questions, H3 sub-points under the writing section. The slug 'meta-description' is clean, and the HTML snippets are valid; the data-nosnippet example uses a span inside a p. Deductions: the planned SEO title 'jak napisać opis, który Google pokaże' promises an outcome the article itself says the author cannot control (-1). The planned meta description promises 'przykłady' that are barely delivered, and no publish/update date or author is visible in the text for the Article schema (-1). There are no images, so alt text is not applicable.",
+      "evidence": [
+        "brief.title: \"Meta description: jak napisać opis, który Google pokaże\" vs L3: \"to nie Ty decydujesz, czy trafi do wyników\"",
+        "L1 single H1; L10, L18, L26, L46, L61 H2; L30, L34, L42 H3",
+        "L54-56: valid robots meta + span data-nosnippet example",
+        "brief.structured_data_decision: Article + BreadcrumbList with no author Person available (author_profiles empty)"
+      ]
+    },
+    "aeo_geo": {
+      "score": 4,
+      "justification": "The article is good at the direct answer: the first paragraph answers the question, a key-takeaways box follows, the H2s are questions, and the sections can be quoted on their own (for example, the length section answers in its first sentence). Deductions: there is no single extractable definition sentence of what the tag is in HTML, and the snippet-control rules sit in bullets rather than the planned comparison table, which would be the most citable format for nosnippet vs max-snippet vs data-nosnippet.",
+      "evidence": [
+        "L20: \"Google nie wyznacza limitu długości opisu.\" - direct, self-contained answer",
+        "L5-8: \"Najważniejsze wnioski\" box",
+        "L50-52 bullet list instead of brief V1 table"
+      ]
+    }
+  },
+  "critical_issues": [],
+  "reasons_not_to_publish": [
+    "The score is well below the 90 threshold (65/100), driven by low information gain, no author and gaps in persona-relevant completeness.",
+    "There is little information gain: the article is mostly a Polish paraphrase of Google's snippet and robots-meta-tag pages. A reader of developers.google.com/search/docs/appearance/snippet gets the same rules plus more examples.",
+    "No named author or reviewer, and no first-hand experience; the only planned experience element (agency CTR case study) is missing.",
+    "Persona-critical how-to is missing: nothing on where to put the tag or how to set it in WordPress/SEO plugins, and nothing on how to check what Google shows now.",
+    "There are overstatements in framing: the lead's deterministic 'wykorzystuje wtedy, gdy' and the checklist's claim that every item comes from Google's guidelines.",
+    "The planned SEO title ('opis, który Google pokaże') contradicts the article's central message, and the planned meta description promises examples the article does not deliver.",
+    "Search intent is unvalidated because SERP data is unavailable, so the format choice and the IG claim 'missing in TOP10' cannot be confirmed."
+  ],
+  "required_fixes": [
+    {
+      "priority": "high",
+      "location": "L3 (lead)",
+      "description": "Hedge the lead to match S1: Google 'sometimes' uses the meta description when it may describe the page more accurately. Replace 'wykorzystuje wtedy, gdy trafniej streszcza stronę' with e.g. 'może go użyć, jeśli uzna, że trafniej opisuje stronę'."
+    },
+    {
+      "priority": "high",
+      "location": "whole article / byline",
+      "description": "Add a real named author (or expert reviewer) with a short bio and relevant experience, and a visible publish/update date. Without author_profiles the Article schema has no Person author."
+    },
+    {
+      "priority": "high",
+      "location": "new section after L16 or after L44",
+      "description": "Add real information gain: the anonymised client CTR before/after case study (brief owner question), or a small own test (e.g. N Polish pages: how often Google showed the meta description vs rewritten text, by query type). At minimum add 2-3 before/after Polish description rewrites with reasoning."
+    },
+    {
+      "priority": "high",
+      "location": "new H2 near the start",
+      "description": "Define the element in plain terms (<meta name=\"description\" content=\"...\"> in <head>) and explain how to set it in WordPress (SEO plugin field, or theme fallback), plus how to see what Google currently shows (search for the page or query in Google). This serves the stated persona."
+    },
+    {
+      "priority": "medium",
+      "location": "L61-69 (checklist)",
+      "description": "Change the intro so it no longer claims every item is a Google guideline (item 2 is an editorial inference). Rewrite item 4 as a usable test, e.g. 'Czy opis zawiera co najmniej jedną konkretną informację o stronie, a nie tylko jej ogólną nazwę?'"
+    },
+    {
+      "priority": "medium",
+      "location": "L50-52 (snippet rules)",
+      "description": "Complete max-snippet per S2: it also limits how much content can be used as direct input for AI Overviews/AI Mode and does not affect image/video previews. Add the data-nosnippet caveats (valid closed HTML; do not add or remove it via JavaScript after load). Deliver the planned V1 comparison table."
+    },
+    {
+      "priority": "medium",
+      "location": "new short section or FAQ-style paragraph",
+      "description": "Answer 'czy meta description wpływa na pozycje?' accurately without promising rankings or CTR. Base it on what Google documentation actually says, cite a Google source, and do not claim more than the source supports."
+    },
+    {
+      "priority": "medium",
+      "location": "brief/SEO title + meta description",
+      "description": "Change the SEO title so it does not promise that Google will show the description (e.g. 'Meta description: jak napisać opis strony do wyników Google'). Either deliver the 'przykłady' promised in the meta description or remove the word."
+    },
+    {
+      "priority": "low",
+      "location": "L32, L44, L50",
+      "description": "Replace calques with plain Polish for the SME persona and explain AI Overviews/AI Mode in one clause: 'bezpośrednie wejście' -> 'materiał źródłowy dla odpowiedzi AI w Google'; 'strony zbiorcze' -> 'strony kategorii i listy wpisów'."
+    },
+    {
+      "priority": "low",
+      "location": "L71 (CTA)",
+      "description": "Turn the CTA into an explicit, specific offer in line with brief ('Zamów audyt SEO'). Say what the audit checks (duplicate or missing descriptions, conflicting robots rules), with no promises of rankings or traffic. Confirm the reverse link from /blog/meta-tagi-seo/ is added."
+    },
+    {
+      "priority": "low",
+      "location": "L12, L20, L48",
+      "description": "Add an access or 'stan na' date for the Google documentation citations, because the snippet and AI-related rules change frequently."
+    }
+  ],
+  "hallucination_suspects": [
+    {
+      "location": "L3",
+      "text": "a Twój opis wykorzystuje wtedy, gdy trafniej streszcza stronę",
+      "issue": "Overstated certainty; S1 says Google 'sometimes' uses it 'if it might' be more accurate.",
+      "severity": "medium"
+    },
+    {
+      "location": "L63",
+      "text": "Każde wynika z wytycznych Google opisanych wyżej",
+      "issue": "Item 2 (key info first) is the author's inference from truncation, not a stated Google guideline; item 4 turns one example ('Mechanical pencil.') into a 'two words' criterion.",
+      "severity": "low"
+    },
+    {
+      "location": "L22",
+      "text": "Jeśli wtyczka SEO w Twoim CMS pokazuje czerwony pasek po przekroczeniu określonej liczby znaków",
+      "issue": "Unsourced generalisation about plugin UIs; plausible and harmless, but not verified.",
+      "severity": "low"
+    },
+    {
+      "location": "L59",
+      "text": "wynik bez opisu mówi użytkownikowi mniej o stronie",
+      "issue": "Unsourced editorial inference; reasonable, but present it as an opinion.",
+      "severity": "low"
+    }
+  ],
+  "google_guidelines_notes": [
+    "All factual statements on snippet generation, length, uniqueness, keyword strings, programmatic generation, nosnippet, max-snippet, data-nosnippet and rule precedence were checked against the live Google Search Central pages on 2026-12-08 and found correct.",
+    "Helpful content (Who/How/Why): 'Who' is missing (no author); 'How' is missing (no disclosure of how the guide was produced or tested); 'Why' is fine (helping the reader, no ranking promises).",
+    "The article mostly restates Google's own documentation. Google's guidance on helpful content asks whether content adds substantial value beyond other sources, and the official source covers the same ground here.",
+    "The brief claims FAQPage rich results were withdrawn from 7.05.2026. This is not in the article and was not verified by the auditor; it does not affect the article text."
+  ],
+  "cross_model": {
+    "available": false,
+    "reason": "no second model configured in demo"
+  },
+  "verdict": "FAIL"
+}

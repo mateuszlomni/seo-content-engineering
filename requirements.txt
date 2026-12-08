@@ -1,0 +1,3 @@
+pyyaml>=6.0
+# optional: cross-model audit
+# anthropic>=1.0

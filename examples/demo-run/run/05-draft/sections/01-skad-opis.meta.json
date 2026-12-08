@@ -1,0 +1,18 @@
+{
+  "section_id": "skad-opis",
+  "goal": "Wyjaśnić pochodzenie snippetu",
+  "user_question": "Dlaczego Google zmienia opis mojej strony?",
+  "answer": "Bo snippet powstaje głównie z treści strony i zależy od zapytania.",
+  "justification": "Na podstawie dokumentacji Google Search Central (S1), pobranej 2026-12-08.",
+  "source_ids": [
+    "S1"
+  ],
+  "unique_value": "Wyjaśnia, że zmieniony opis to nie błąd",
+  "consistency_check": {
+    "checked_against": [
+      "intro"
+    ],
+    "conflicts": []
+  },
+  "owner_input_used": []
+}

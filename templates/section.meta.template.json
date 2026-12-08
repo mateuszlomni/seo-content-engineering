@@ -1,0 +1,11 @@
+{
+  "section_id": "<id z briefu>",
+  "goal": "<cel sekcji z briefu>",
+  "user_question": "<pytanie użytkownika, na które sekcja odpowiada>",
+  "answer": "<odpowiedź w 1–2 zdaniach — taka sama jak w tekście>",
+  "justification": "<na czym opiera się odpowiedź: źródła, obliczenie, dane właściciela>",
+  "source_ids": ["S1"],
+  "unique_value": "<co ta sekcja dodaje względem TOP10>",
+  "consistency_check": {"checked_against": ["intro"], "conflicts": []},
+  "owner_input_used": []
+}

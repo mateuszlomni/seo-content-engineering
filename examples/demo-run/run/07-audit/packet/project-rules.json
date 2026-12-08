@@ -1,0 +1,75 @@
+{
+  "brand": {
+    "name": "Demo Agencja SEO (fikcyjna)",
+    "domain": "https://www.demo-agencja.example",
+    "industry": "usługi SEO / content marketing",
+    "description": "Fikcyjna agencja używana wyłącznie do demonstracji systemu. Wszystkie dane firmowe są nieznane.",
+    "author_profiles": []
+  },
+  "market": {
+    "country": "PL",
+    "language": "pl",
+    "locale": "pl-PL",
+    "currency": "PLN",
+    "additional_markets": []
+  },
+  "audience": {
+    "description": "Właściciele małych firm i marketerzy, którzy sami edytują strony w CMS.",
+    "personas": [
+      {
+        "id": "marketer",
+        "description": "Marketer w MŚP, edytuje treści w WordPressie",
+        "pains": [
+          "nie wie, co Google pokaże w wynikach"
+        ],
+        "goals": [
+          "lepszy opis strony w wynikach wyszukiwania"
+        ],
+        "buying_stage": [
+          "awareness",
+          "consideration"
+        ]
+      }
+    ]
+  },
+  "voice": {
+    "tone": "rzeczowy, praktyczny",
+    "person": "2nd_person_informal",
+    "reading_level": "general",
+    "terminology": {},
+    "forbidden_phrases": [
+      "najlepsza agencja"
+    ],
+    "style_notes": [
+      "Przykłady kodu HTML w blokach kodu."
+    ]
+  },
+  "legal": {
+    "regulated_topics": [],
+    "disclaimers": [],
+    "claims_rules": [
+      "Nie obiecywać pozycji ani ruchu."
+    ],
+    "requires_legal_review": false
+  },
+  "content_risk": {
+    "level": "medium",
+    "max_source_age_months": 36,
+    "require_primary_sources": true,
+    "require_expert_review": false
+  },
+  "publication": {
+    "allow_auto_publish": false,
+    "default_status": "draft",
+    "require_final_human_approval": true,
+    "approvers": [
+      "Właściciel demo"
+    ],
+    "min_internal_links": 2,
+    "max_internal_links": 12,
+    "structured_data": [
+      "Article",
+      "BreadcrumbList"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+# Order rationale: fact-checking and the independent audit run on the text AFTER
+# language editing, linking and AEO changes, so they verify what will actually ship.
+# Any later edit changes the article hash and forces a re-check (hash binding).
+# Stage graph per mode. `seo.py state advance` refuses to enter a stage whose
+# `requires` are not met. Gates of kind `human` can only be satisfied by
+# `seo.py state approve` with a quoted human decision (see SKILL.md).
+
+stages:
+  research:          {agent: [seo-research-agent, serp-intelligence-agent, competitor-analysis-agent, search-intent-agent], dir: 01-research}
+  cannibalization:   {agent: [cannibalization-agent], dir: 02-cannibalization, requires: [research]}
+  strategy:          {agent: [content-strategist], dir: 03-strategy, requires: [cannibalization]}
+  brief:             {agent: [content-brief-agent], dir: 04-brief, requires: [strategy]}
+  writing:           {agent: [section-writer-agent], dir: 05-draft, requires: [brief], gates: [brief_approved]}
+  language_edit:     {agent: [human-language-editor], dir: 08-edit, requires: [writing]}
+  internal_linking:  {agent: [internal-linking-agent], dir: 09-linking, requires: [language_edit]}
+  aeo_geo:           {agent: [aeo-geo-agent], dir: 10-aeo, requires: [internal_linking]}
+  factcheck:         {agent: [fact-checking-agent], dir: 06-factcheck, requires: [aeo_geo]}
+  audit:             {agent: [independent-content-auditor], dir: 07-audit, requires: [factcheck]}
+  visuals:           {agent: [visual-content-agent], dir: 11-visuals, requires: [audit], gates: [audit_passed]}
+  technical:         {agent: [technical-seo-agent], dir: 12-technical, requires: [visuals]}
+  # The validator runs BEFORE final approval (it prepares the decision for the human);
+  # `seo.py export` (the actual hand-over to a CMS) requires the final_approval gate.
+  publication:       {agent: [publication-validator], dir: 13-publication, requires: [technical]}
+  monitoring:        {agent: [content-performance-analyst], dir: 14-monitoring, requires: [publication]}
+
+gates:
+  brief_approved:  {kind: human, binds_to: "04-brief/brief.json"}
+  audit_passed:    {kind: machine, check: "seo.py score"}
+  final_approval:  {kind: human, binds_to: "05-draft/article.md"}
+  # only when no separate agent/model could run the audit: a human acknowledges the limitation
+  limited_audit_ack: {kind: human, binds_to: "07-audit/audit-report.json"}
+  # high-risk / YMYL projects with content_risk.require_expert_review: true
+  expert_review:   {kind: human, binds_to: "05-draft/article.md"}
+
+modes:
+  NEW_ARTICLE:        [research, cannibalization, strategy, brief, writing, language_edit, internal_linking, aeo_geo, factcheck, audit, visuals, technical, publication, monitoring]
+  CONTENT_UPDATE:     [research, cannibalization, strategy, brief, writing, language_edit, internal_linking, aeo_geo, factcheck, audit, visuals, technical, publication, monitoring]
+  CONTENT_AUDIT:      [research, cannibalization, factcheck, audit, technical]
+  CONTENT_GAP:        [research, cannibalization, strategy]
+  TOPICAL_MAP:        [research, cannibalization, strategy]
+  CONTENT_RECOVERY:   [research, cannibalization, strategy, monitoring]
+  CANNIBALIZATION:    [research, cannibalization, strategy]
+  AI_VISIBILITY_AUDIT: [research, aeo_geo]
+  INTERNAL_LINKING:   [cannibalization, internal_linking]
+  INTERNATIONAL_SEO:  [research, cannibalization, strategy, brief, writing, language_edit, factcheck, audit, technical, publication]

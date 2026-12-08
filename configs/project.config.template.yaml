@@ -1,0 +1,129 @@
+# project.config.yaml — one file per project (client / brand / market).
+# Copy to projects/<project_id>/project.config.yaml and fill in.
+# Validate:  python scripts/seo.py validate-config projects/<id>/project.config.yaml
+# The core logic never changes per project — everything project-specific lives here.
+
+schema_version: 1
+project_id: acme-pl                     # [a-z0-9-], used in run directories
+
+brand:
+  name: "ACME"
+  domain: "https://www.acme.example"    # canonical origin, https, no trailing slash
+  industry: "e-commerce / narzędzia ogrodowe"
+  description: "Krótki opis działalności, 1–3 zdania."
+  author_profiles:                      # real people only — never invent authors (E-E-A-T)
+    - name: "Imię Nazwisko"
+      role: "Ekspert ds. ..."
+      bio_url: "https://www.acme.example/zespol/imie-nazwisko"
+      credentials: "np. 12 lat w branży, certyfikat X"
+
+market:
+  country: "PL"                         # ISO 3166-1 alpha-2
+  language: "pl"                        # ISO 639-1
+  locale: "pl-PL"
+  currency: "PLN"
+  additional_markets: []                # e.g. [{country: DE, language: de, locale: de-DE, url_prefix: /de/}]
+
+audience:
+  description: "Kto czyta treści i w jakiej sytuacji."
+  personas:
+    - id: "hobbysta"
+      description: "Właściciel domu z ogrodem, 35–60 lat"
+      pains: ["brak czasu", "nie zna parametrów technicznych"]
+      goals: ["wybrać sprzęt raz, na lata"]
+      buying_stage: ["awareness", "consideration"]
+
+business:
+  goals:
+    - "Zwiększyć ruch organiczny na kategoriach X"
+    - "Leady B2B z formularza"
+  products_services:
+    - name: "Kosiarki akumulatorowe"
+      url: "https://www.acme.example/kosiarki-akumulatorowe/"
+      priority: high                    # high | medium | low
+  conversion:
+    primary_cta: "Sprawdź kosiarki akumulatorowe"
+    allowed_cta_types: ["product_link", "category_link", "newsletter", "contact_form"]
+    max_ctas_per_article: 3
+    tracking_requirements: "Linki CTA z parametrem utm_content=article-cta"
+
+voice:
+  tone: "rzeczowy, ekspercki, bez marketingowego nadęcia"
+  person: "2nd_person_informal"         # 1st_person_plural | 2nd_person_formal | 2nd_person_informal | impersonal
+  reading_level: "general"              # general | professional | expert
+  terminology:                          # preferred: [avoid]
+    "akumulator": ["bateria"]
+  forbidden_phrases:                    # added on top of configs/banned-phrases.<lang>.yaml
+    - "najlepszy na rynku"
+  style_notes:
+    - "Liczby zawsze z jednostką i kontekstem."
+
+competitors:
+  - name: "Konkurent A"
+    domain: "https://www.konkurent-a.example"
+  - name: "Konkurent B"
+    domain: "https://www.konkurent-b.example"
+
+legal:
+  regulated_topics: []                  # e.g. ["health", "finance", "legal", "safety"]
+  disclaimers:
+    - "Treść ma charakter informacyjny."
+  claims_rules:
+    - "Nie obiecywać wyników zdrowotnych ani finansowych."
+  requires_legal_review: false
+
+content_risk:
+  level: medium                         # low | medium | high | ymyl
+  # risk level drives fact-checking strictness (see references/fact-checking-protocol.md)
+  max_source_age_months: 24
+  require_primary_sources: true
+  require_expert_review: false          # true forces an expert sign-off before publication
+
+sources:
+  preferred_domains: ["gov.pl", "europa.eu", "developers.google.com"]
+  disallowed_domains: []                # added to configs/source-policy.yaml blocklist
+  internal_data:                        # real company data the writers MAY use (with owner confirmation)
+    - name: "Dane sprzedażowe 2025"
+      location: "owner-provided"
+      available: false
+
+data_sources:
+  sitemap_url: "https://www.acme.example/sitemap.xml"
+  gsc_property: "sc-domain:acme.example"
+  ga4_property_id: ""
+  screaming_frog_export: ""             # path to internal_all.csv if available
+  manual_serp_dir: ""                   # folder with manual SERP exports (CSV) if no API
+
+integrations:                           # enabled AND credentials in env => used; otherwise fallback
+  gsc: {enabled: true}
+  ga4: {enabled: false}
+  dataforseo: {enabled: false}
+  semrush: {enabled: false}
+  ahrefs: {enabled: false}
+  firecrawl: {enabled: false}
+  screaming_frog: {enabled: false}
+  cms:
+    type: markdown                      # markdown | mdx | nextjs | wordpress | prestashop | none
+    output_dir: "output/"
+    wordpress_url: ""
+    prestashop_url: ""
+
+publication:
+  allow_auto_publish: false             # MUST stay false unless the owner decides otherwise in writing
+  default_status: draft
+  require_final_human_approval: true
+  approvers: ["Imię Nazwisko"]
+  min_internal_links: 3
+  max_internal_links: 12
+  structured_data: ["Article", "BreadcrumbList"]
+
+quality:
+  min_score: 90
+  max_repair_cycles: 3
+  max_keyword_density: 0.025
+  language_lint_level: strict           # strict | normal
+
+monitoring:
+  checkpoints_days: [7, 14, 30, 60, 90]
+  baseline_days: 28
+  ai_visibility_prompts: []             # prompts to check manually or via allowed tools

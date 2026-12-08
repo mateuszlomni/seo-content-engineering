@@ -1,0 +1,18 @@
+{
+  "section_id": "intro",
+  "goal": "Bezpośrednia odpowiedź: czym jest opis i czy Google go pokaże",
+  "user_question": "Czy Google pokaże mój meta description?",
+  "answer": "Nie zawsze; snippet powstaje głównie z treści strony, opis jest używany, gdy trafniej ją streszcza.",
+  "justification": "Na podstawie dokumentacji Google Search Central (S1), pobranej 2026-12-08.",
+  "source_ids": [
+    "S1"
+  ],
+  "unique_value": "Odpowiedź w pierwszym akapicie + trzy wnioski",
+  "consistency_check": {
+    "checked_against": [
+      "brief"
+    ],
+    "conflicts": []
+  },
+  "owner_input_used": []
+}

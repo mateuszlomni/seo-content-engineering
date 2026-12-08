@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "run_id": "run",
+  "project_id": "demo-agencja",
+  "mode": "NEW_ARTICLE",
+  "topic": "meta description",
+  "config_path": "examples/demo-project/project.config.yaml",
+  "created_at": "2026-12-08T14:21:01+00:00",
+  "updated_at": "2026-12-08T14:32:36+00:00",
+  "stages": {
+    "research": {
+      "status": "done",
+      "at": "2026-12-08T14:21:13+00:00",
+      "note": "demo"
+    },
+    "cannibalization": {
+      "status": "done",
+      "at": "2026-12-08T14:21:13+00:00",
+      "note": "demo"
+    },
+    "strategy": {
+      "status": "done",
+      "at": "2026-12-08T14:21:57+00:00",
+      "note": "demo"
+    },
+    "brief": {
+      "status": "done",
+      "at": "2026-12-08T14:21:58+00:00",
+      "note": "demo"
+    },
+    "writing": {
+      "status": "done",
+      "at": "2026-12-08T14:23:16+00:00",
+      "note": "6 sekcji, każda z zaliczonym QC"
+    },
+    "language_edit": {
+      "status": "done",
+      "at": "2026-12-08T14:23:16+00:00",
+      "note": "demo: lint 0 uwag; 3 linki wewnętrzne z briefu; odpowiedź bezpośrednia w intro — bez osobnej rundy agenta"
+    },
+    "internal_linking": {
+      "status": "done",
+      "at": "2026-12-08T14:23:16+00:00",
+      "note": "demo: lint 0 uwag; 3 linki wewnętrzne z briefu; odpowiedź bezpośrednia w intro — bez osobnej rundy agenta"
+    },
+    "aeo_geo": {
+      "status": "done",
+      "at": "2026-12-08T14:23:16+00:00",
+      "note": "demo: lint 0 uwag; 3 linki wewnętrzne z briefu; odpowiedź bezpośrednia w intro — bez osobnej rundy agenta"
+    },
+    "factcheck": {
+      "status": "done",
+      "at": "2026-12-08T14:29:34+00:00",
+      "note": "runda 1 BLOCKED (4 problemy), poprawki, runda 2 pełna: OK"
+    },
+    "audit": {
+      "status": "pending"
+    },
+    "visuals": {
+      "status": "pending"
+    },
+    "technical": {
+      "status": "pending"
+    },
+    "publication": {
+      "status": "pending"
+    },
+    "monitoring": {
+      "status": "pending"
+    }
+  },
+  "gates": {
+    "brief_approved": {
+      "kind": "simulated_demo",
+      "by": "Właściciel demo (SYMULACJA)",
+      "quote": "[DEMO] brak prawdziwego klienta — akceptacja symulowana",
+      "channel": "chat",
+      "at": "2026-12-08T14:21:58+00:00",
+      "sha256": "59abacec47d3abb8bc40508441084d585c209d6d9d6a08b053a08d2b2799035a",
+      "file": "04-brief/brief.json"
+    }
+  },
+  "repair_cycles": {
+    "audit": 1,
+    "factcheck": 0
+  },
+  "history": [
+    {
+      "at": "2026-12-08T14:21:01+00:00",
+      "event": "init",
+      "detail": "NEW_ARTICLE: meta description"
+    },
+    {
+      "at": "2026-12-08T14:21:13+00:00",
+      "event": "stage:research=done",
+      "detail": "demo"
+    },
+    {
+      "at": "2026-12-08T14:21:13+00:00",
+      "event": "stage:cannibalization=done",
+      "detail": "demo"
+    },
+    {
+      "at": "2026-12-08T14:21:57+00:00",
+      "event": "stage:strategy=done",
+      "detail": "demo"
+    },
+    {
+      "at": "2026-12-08T14:21:58+00:00",
+      "event": "stage:brief=done",
+      "detail": "demo"
+    },
+    {
+      "at": "2026-12-08T14:21:58+00:00",
+      "event": "approve:brief_approved",
+      "detail": "Właściciel demo (SYMULACJA) via chat"
+    },
+    {
+      "at": "2026-12-08T14:21:58+00:00",
+      "event": "stage:writing=in_progress",
+      "detail": ""
+    },
+    {
+      "at": "2026-12-08T14:23:16+00:00",
+      "event": "stage:writing=done",
+      "detail": "6 sekcji, każda z zaliczonym QC"
+    },
+    {
+      "at": "2026-12-08T14:23:16+00:00",
+      "event": "stage:language_edit=done",
+      "detail": "demo: lint 0 uwag; 3 linki wewnętrzne z briefu; odpowiedź bezpośrednia w intro — bez osobnej rundy agenta"
+    },
+    {
+      "at": "2026-12-08T14:23:16+00:00",
+      "event": "stage:internal_linking=done",
+      "detail": "demo: lint 0 uwag; 3 linki wewnętrzne z briefu; odpowiedź bezpośrednia w intro — bez osobnej rundy agenta"
+    },
+    {
+      "at": "2026-12-08T14:23:16+00:00",
+      "event": "stage:aeo_geo=done",
+      "detail": "demo: lint 0 uwag; 3 linki wewnętrzne z briefu; odpowiedź bezpośrednia w intro — bez osobnej rundy agenta"
+    },
+    {
+      "at": "2026-12-08T14:29:34+00:00",
+      "event": "stage:factcheck=done",
+      "detail": "runda 1 BLOCKED (4 problemy), poprawki, runda 2 pełna: OK"
+    },
+    {
+      "at": "2026-12-08T14:32:36+00:00",
+      "event": "repair:audit#1",
+      "detail": "auto repair"
+    }
+  ],
+  "repair_keys": {
+    "audit": "ece1cf58159ef4caa687109b51d7b6e5c632b71dacde387cf94381c022706b3d"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "url": "https://www.demo-agencja.example/blog/meta-description/",
+  "slug": "meta-description",
+  "title": "Meta description: jak napisać opis, który Google pokaże",
+  "meta_description": "Kiedy Google pokazuje meta description, a kiedy tworzy opis sam? Długość, zasady pisania, przykłady i reguły nosnippet oraz max-snippet.",
+  "canonical": "https://www.demo-agencja.example/blog/meta-description/",
+  "robots": "index,follow",
+  "lang": "pl",
+  "is_update": false,
+  "open_graph": {
+    "title": "Meta description: jak napisać opis, który Google pokaże",
+    "description": "Kiedy Google używa meta description, jak go napisać i jak kontrolować snippet.",
+    "image": "https://www.demo-agencja.example/img/regula-kontroli-snippetu.png",
+    "url": "https://www.demo-agencja.example/blog/meta-description/",
+    "type": "article"
+  },
+  "structured_data": [
+    {"@context": "https://schema.org", "@type": "Article",
+     "headline": "Meta description: jak napisać opis strony do wyników Google",
+     "author": {"@type": "Organization", "name": "Demo Agencja SEO (fikcyjna)", "url": "https://www.demo-agencja.example/"},
+     "datePublished": "2026-12-08", "dateModified": "2026-12-08",
+     "publisher": {"@type": "Organization", "name": "Demo Agencja SEO (fikcyjna)"}},
+    {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Blog", "item": "https://www.demo-agencja.example/blog/"},
+      {"@type": "ListItem", "position": 2, "name": "Meta description", "item": "https://www.demo-agencja.example/blog/meta-description/"}]}
+  ],
+  "hreflang": [],
+  "images": [
+    {"src": "https://www.demo-agencja.example/img/regula-kontroli-snippetu.png", "alt": "Tabela: reguły nosnippet, max-snippet i data-nosnippet oraz ich działanie w wynikach Google", "width": 1200, "height": 675}
+  ]
+}

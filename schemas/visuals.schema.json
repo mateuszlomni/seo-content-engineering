@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "visuals.json — Visual Content Agent",
+  "type": "object",
+  "required": ["meta", "items"],
+  "properties": {
+    "meta": {"type": "object", "required": ["agent", "run_id", "status"]},
+    "items": {"type": "array", "items": {"type": "object",
+      "required": ["id", "type", "purpose", "data_source", "caption", "alt", "filename", "placement", "format", "reproduction"],
+      "properties": {
+        "id": {"type": "string"},
+        "type": {"enum": ["table", "chart", "infographic", "diagram", "screenshot", "calculator", "product_illustration", "photo"]},
+        "purpose": {"type": "string", "minLength": 10},
+        "data_source": {"type": "object", "required": ["type", "reference"], "properties": {
+          "type": {"enum": ["article_claims", "primary_source", "owner_data", "own_calculation", "screenshot_of_url", "none_decorative", "invented"]},
+          "reference": {"type": "string"}}},
+        "caption": {"type": "string", "minLength": 5},
+        "alt": {"type": "string", "minLength": 5},
+        "filename": {"type": "string"},
+        "placement": {"type": "object", "required": ["section_id"], "properties": {
+          "section_id": {"type": "string"}, "after_paragraph": {"type": "integer"}}},
+        "format": {"type": "string"},
+        "reproduction": {"type": "string", "minLength": 10, "description": "how to rebuild the visual: data, tool, steps"},
+        "data": {"type": "object", "properties": {"columns": {"type": "array"}, "rows": {"type": "array"}}},
+        "claim_ids": {"type": "array", "items": {"type": "string"}}
+      }}}
+  }
+}

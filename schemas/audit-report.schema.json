@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "audit-report.json — Independent Content Auditor",
+  "type": "object",
+  "required": ["meta", "auditor", "article_sha256", "scores", "critical_issues", "reasons_not_to_publish",
+               "required_fixes", "verdict"],
+  "definitions": {
+    "dim": {"type": "object", "required": ["score", "justification", "evidence"],
+      "properties": {"score": {"type": "number", "minimum": 0},
+                     "justification": {"type": "string", "minLength": 20},
+                     "evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 5}}}}
+  },
+  "properties": {
+    "meta": {"type": "object", "required": ["agent", "run_id", "status"]},
+    "auditor": {"type": "object", "required": ["method", "received_self_assessment", "packet_sha256"],
+      "properties": {
+        "method": {"enum": ["claude-code-subagent-fresh-context", "external-model", "human", "same-context"]},
+        "model": {"type": "string"},
+        "received_self_assessment": {"type": "boolean"},
+        "packet_sha256": {"type": "string"}}},
+    "article_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "scores": {"type": "object",
+      "required": ["search_intent", "credibility", "information_gain", "completeness", "eeat", "readability",
+                   "semantic_seo", "internal_linking", "technical_seo", "aeo_geo"],
+      "additionalProperties": {"$ref": "#/definitions/dim"}},
+    "critical_issues": {"type": "array", "items": {"type": "object", "required": ["type", "description"],
+      "properties": {"type": {"enum": ["factual", "legal", "technical", "safety", "cannibalization"]}}}},
+    "reasons_not_to_publish": {"type": "array", "items": {"type": "string"}},
+    "required_fixes": {"type": "array", "items": {"type": "object", "required": ["priority", "description"],
+      "properties": {"priority": {"enum": ["critical", "high", "medium", "low"]},
+                     "needs_owner_input": {"type": "boolean"}}}},
+    "hallucination_suspects": {"type": "array"},
+    "google_guidelines_notes": {"type": "array"},
+    "cross_model": {"type": "object", "required": ["available"]},
+    "verdict": {"enum": ["PASS", "FAIL"]}
+  }
+}

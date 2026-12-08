@@ -1,0 +1,18 @@
+{
+  "meta": {"agent": "visual-content-agent", "run_id": "run", "status": "OK"},
+  "items": [
+    {"id": "V1", "type": "table",
+     "purpose": "Zestawić w jednym miejscu trzy reguły kontroli snippetu i ich skutki, żeby czytelnik wybrał właściwą",
+     "data_source": {"type": "article_claims", "reference": "sekcja 'kontrola' + claim-ledger (źródło S2: robots meta tag spec)"},
+     "caption": "Reguły kontroli snippetu: nosnippet, max-snippet (0 działa jak nosnippet, -1 = długość wybiera Google) i data-nosnippet",
+     "alt": "Tabela: reguły nosnippet, max-snippet i data-nosnippet oraz ich działanie w wynikach Google",
+     "filename": "regula-kontroli-snippetu.png",
+     "placement": {"section_id": "kontrola", "after_paragraph": 1},
+     "format": "png 1200x675 (plus tabela HTML w treści dla dostępności)",
+     "reproduction": "Tabela 3 wiersze x 3 kolumny (reguła, gdzie się ją ustawia, skutek); treść wyłącznie z sekcji 'kontrola'; eksport z arkusza do PNG.",
+     "data": {"columns": ["reguła", "gdzie", "skutek"],
+              "rows": [["nosnippet", "meta robots / X-Robots-Tag", "brak snippetu tekstowego"],
+                       ["max-snippet:[liczba]", "meta robots / X-Robots-Tag", "0 = jak nosnippet, -1 = długość wybiera Google"],
+                       ["data-nosnippet", "atrybut span, div, section", "wyklucza fragment strony"]]}}
+  ]
+}

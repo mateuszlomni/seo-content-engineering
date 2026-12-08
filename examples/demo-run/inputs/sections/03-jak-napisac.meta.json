@@ -1,0 +1,20 @@
+{
+  "section_id": "jak-napisac",
+  "goal": "Zasady pisania",
+  "user_question": "Jak napisać meta description?",
+  "answer": "Unikalny opis strony z konkretnymi informacjami; w dużych serwisach generowany z danych strony.",
+  "justification": "Na podstawie dokumentacji Google Search Central (S1), pobranej 2026-12-08.",
+  "source_ids": [
+    "S1"
+  ],
+  "unique_value": "Szablon opisu karty produktu",
+  "consistency_check": {
+    "checked_against": [
+      "intro",
+      "skad-opis",
+      "dlugosc"
+    ],
+    "conflicts": []
+  },
+  "owner_input_used": []
+}

@@ -1,0 +1,23 @@
+{
+  "section_id": "checklista",
+  "goal": "Checklista",
+  "user_question": "Jak sprawdzić, czy opis jest dobry?",
+  "answer": "Pięć pytań kontrolnych wynikających z wytycznych.",
+  "justification": "Na podstawie dokumentacji Google Search Central (S1, S2), pobranej 2026-12-08.",
+  "source_ids": [
+    "S1",
+    "S2"
+  ],
+  "unique_value": "Własna checklista decyzyjna (synteza S1+S2)",
+  "consistency_check": {
+    "checked_against": [
+      "intro",
+      "skad-opis",
+      "dlugosc",
+      "jak-napisac",
+      "kontrola"
+    ],
+    "conflicts": []
+  },
+  "owner_input_used": []
+}

@@ -1,0 +1,9 @@
+{"at": "2026-12-08T14:23:07+00:00", "section_id": "intro", "file": "00-intro.md", "sha256": "e65a63d7d81a727c3956c59800285074b7bb1c55d334e84e59b7e78862a29fb7", "words": 88, "issues": [], "passed": true}
+{"at": "2026-12-08T14:23:07+00:00", "section_id": "skad-opis", "file": "01-skad-opis.md", "sha256": "7173ef1245343292130259f9316b26186772cb385382066cd38381665fa4e11d", "words": 109, "issues": [], "passed": true}
+{"at": "2026-12-08T14:23:07+00:00", "section_id": "dlugosc", "file": "02-dlugosc.md", "sha256": "e6fd5c1650f9f588cc36f998a0d204d25bd0ae36bd57a29dd55f9fb736be23dd", "words": 107, "issues": [], "passed": true}
+{"at": "2026-12-08T14:23:07+00:00", "section_id": "jak-napisac", "file": "03-jak-napisac.md", "sha256": "a5f672e2f9012ed6f6eb38b69b9ca5ee4511490fcd7d16e2fa87434cbe82e326", "words": 189, "issues": [], "passed": true}
+{"at": "2026-12-08T14:23:07+00:00", "section_id": "kontrola", "file": "04-kontrola.md", "sha256": "a6a2e917623b71024e624c7ed8bc71a63a3de1f821e18a67166d711753171b5f", "words": 132, "issues": [], "passed": true}
+{"at": "2026-12-08T14:23:08+00:00", "section_id": "checklista", "file": "05-checklista.md", "sha256": "5f1865ae72affbab2af2a04d397e49791cfe4b734cc2c34d7a3be87b0c25fdd4", "words": 105, "issues": [], "passed": true}
+{"at": "2026-12-08T14:28:09+00:00", "section_id": "intro", "file": "00-intro.md", "sha256": "b318553545f11826ba75cce12de77c6d97a2c9f362451c06629f0c97841f71cf", "words": 93, "issues": [], "passed": true}
+{"at": "2026-12-08T14:28:09+00:00", "section_id": "jak-napisac", "file": "03-jak-napisac.md", "sha256": "ceeff40f74c58b28b31e7764b332dec844ebb24d276805d088431031dfabed0e", "words": 193, "issues": [], "passed": true}
+{"at": "2026-12-08T14:28:09+00:00", "section_id": "checklista", "file": "05-checklista.md", "sha256": "895899ea4cab4c2a910d975a8019806f17c644e2ffdc21b2be5864938586ea96", "words": 110, "issues": [], "passed": true}

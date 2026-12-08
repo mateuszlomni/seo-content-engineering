@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "serp.json — SERP Intelligence Agent output",
+  "type": "object",
+  "required": ["meta", "keyword", "country", "language", "availability", "collected_at", "method", "organic",
+               "people_also_ask", "related_searches", "ai_overview", "features", "alternatives"],
+  "properties": {
+    "meta": {"type": "object", "required": ["agent", "run_id", "status", "data_gaps"]},
+    "keyword": {"type": "string"},
+    "country": {"type": "string", "pattern": "^[A-Z]{2}$"},
+    "language": {"type": "string"},
+    "availability": {"enum": ["AVAILABLE", "PARTIAL", "UNAVAILABLE"]},
+    "collected_at": {"type": "string"},
+    "method": {"type": ["string", "null"]},
+    "organic": {"type": "array", "maxItems": 10, "items": {"type": "object", "required": ["position", "url"],
+      "properties": {"position": {"type": "integer", "minimum": 1}, "url": {"type": "string", "pattern": "^https?://"}}}},
+    "people_also_ask": {"type": "array", "items": {"type": "object", "required": ["question"]}},
+    "related_searches": {"type": "array"},
+    "ai_overview": {"type": "object", "required": ["status", "present", "cited_sources"], "properties": {
+      "status": {"enum": ["PRESENT", "NOT_PRESENT", "UNKNOWN"]},
+      "present": {"type": ["boolean", "null"]},
+      "cited_sources": {"type": "array"}}},
+    "features": {"type": "array"},
+    "alternatives": {"type": "array"}
+  }
+}

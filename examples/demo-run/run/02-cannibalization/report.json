@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "agent": "cannibalization-agent",
+    "run_id": "run",
+    "created_at": "2026-12-08T14:21:05+00:00",
+    "status": "OK",
+    "inputs": [],
+    "blockers": [],
+    "data_gaps": [
+      "GSC data unavailable — ranking overlap not measured; decision based on on-page signals only"
+    ]
+  },
+  "target": {
+    "primary_keyword": "meta description",
+    "secondary": [
+      "jak napisać meta description",
+      "opis strony w wynikach google"
+    ],
+    "intent": "informational"
+  },
+  "method": "prefix-stem overlap heuristic (title/H1/H2/slug) + GSC query/page overlap if provided",
+  "pages_analysed": 4,
+  "candidates": [
+    {
+      "url": "https://www.demo-agencja.example/blog/meta-tagi-seo/",
+      "page_type": "article",
+      "title": "Meta tagi w SEO – przegląd | Demo Agencja",
+      "h1": [
+        "Meta tagi w SEO – przegląd"
+      ],
+      "text_overlap": 0.45,
+      "signals": {
+        "title": 0.5,
+        "h1": 0.5,
+        "slug": 0.5,
+        "h2_topic_overlap": 0.18
+      },
+      "evidence_level": "page_content",
+      "intent_compatible": true,
+      "risk": "medium"
+    }
+  ],
+  "recommended_decision": "CREATE_NEW",
+  "recommendation_reason": "partial overlap only — create new content but differentiate angle and link to related URLs",
+  "decision": "CREATE_NEW",
+  "justification": "Jedyny kandydat /blog/meta-tagi-seo/ (ryzyko medium, overlap 0.45) to przegląd czterech meta tagów z jedną sekcją H2 o meta description; nie odpowiada na pytania o to, kiedy Google używa opisu, jak go pisać i jak kontrolować snippet. Nowy artykuł pogłębia jeden temat; przegląd powinien linkować do niego anchorem 'jak napisać meta description', a nowy artykuł do przeglądu. Ograniczenie: brak danych GSC — nie sprawdzono, czy przegląd już zbiera wyświetlenia na frazę 'meta description'; do weryfikacji po 30 dniach.",
+  "follow_up": [
+    "Dodać link z /blog/meta-tagi-seo/ (sekcja 'Meta description') do nowego artykułu",
+    "Po 30 dniach porównać zapytania obu URL w GSC"
+  ]
+}

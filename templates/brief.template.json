@@ -1,0 +1,59 @@
+{
+  "meta": {"agent": "content-brief-agent", "run_id": "<run_id>", "status": "OK"},
+  "goal": "<jaki problem czytelnika rozwiązuje artykuł i jaki cel biznesowy wspiera>",
+  "primary_intent": {"type": "informational", "evidence": "<dowód: typy stron w SERP / PAA / GSC; jeśli SERP niedostępny — napisz to>"},
+  "persona_id": "<id persony z project.config.yaml>",
+  "funnel_stage": "awareness",
+  "primary_keyword": "<fraza główna>",
+  "supporting_keywords": [
+    {"keyword": "<fraza wspierająca>", "source": "gsc", "volume": null, "volume_status": "unavailable"}
+  ],
+  "entities": [
+    {"name": "<encja>", "type": "concept", "why": "<dlaczego musi wystąpić>"}
+  ],
+  "title": "<title — bez sztywnego limitu znaków; ostrzeżenie > 65 znaków, bo Google przycina do szerokości ekranu>",
+  "meta_description": "<70–165 znaków, konkretna obietnica treści, bez clickbaitu>",
+  "slug": "<krotki-slug>",
+  "h1": "<H1>",
+  "outline": [
+    {
+      "id": "<id-sekcji>",
+      "level": 2,
+      "heading": "<H2 jako odpowiedź lub pytanie użytkownika>",
+      "goal": "<cel sekcji>",
+      "questions": ["<pytanie użytkownika, na które sekcja odpowiada>"],
+      "claims": [{"id": "B1", "claim": "<twierdzenie do weryfikacji>", "source_ids": ["S1"]}],
+      "children": [
+        {"id": "<id-podsekcji>", "level": 3, "heading": "<H3>", "goal": "<cel>", "questions": ["<pytanie>"]}
+      ]
+    }
+  ],
+  "sources": [
+    {"id": "S1", "url": "<https://źródło-pierwotne>", "title": "<tytuł>", "type": "primary"}
+  ],
+  "internal_links": [
+    {"target_url": "<https://domena/istniejący-url/>", "anchor": "<opisowy anchor>", "section_id": "<id-sekcji>", "reason": "<po co>"}
+  ],
+  "ctas": [
+    {"text": "<CTA>", "type": "category_link", "section_id": "<id-sekcji>"}
+  ],
+  "visuals_proposed": [
+    {"id": "V1", "type": "table", "purpose": "<co wyjaśnia>", "data_source": "S1", "section_id": "<id-sekcji>"}
+  ],
+  "information_gain": [
+    {"type": "case_study", "description": "<unikalny element, którego nie ma TOP10>", "status": "needs_owner"}
+  ],
+  "faq": [],
+  "structured_data_decision": {
+    "types": ["Article"],
+    "faq_schema": false,
+    "justification": "<dlaczego te typy; FAQPage nie daje wyników rozszerzonych w Google od 7.05.2026>"
+  },
+  "risks": [{"risk": "<ryzyko merytoryczne/prawne>", "mitigation": "<jak ograniczamy>"}],
+  "owner_questions": [
+    {"question": "<pytanie do właściciela o dane/doświadczenie>", "why": "<po co>", "blocking": false}
+  ],
+  "length_rationale": "<długość wynika z intencji i liczby pytań, nie z liczby słów konkurencji>",
+  "cannibalization_decision": {"decision": "CREATE_NEW", "justification": "<na podstawie 02-cannibalization/report.json>"},
+  "data_gaps": ["<czego nie udało się zmierzyć i dlaczego>"]
+}

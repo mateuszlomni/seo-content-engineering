@@ -1,0 +1,39 @@
+# Source policy used by Fact-Checking Agent and `seo.py validate-ledger`.
+# Project-specific additions: project.config.yaml -> sources.disallowed_domains
+
+# Never acceptable as evidence for a claim.
+disallowed_source_types: [ai_generated, unknown, competitor_marketing_only]
+
+# Domains never accepted as sole evidence (content farms, AI answer engines,
+# UGC without editorial control). Extend per project.
+blocked_domains:
+  - chat.openai.com
+  - chatgpt.com
+  - gemini.google.com
+  - perplexity.ai
+  - bard.google.com
+  - quora.com
+  - answers.com
+  - ehow.com
+
+# Accepted only as secondary support, never as the only source of a material claim.
+secondary_only_domains:
+  - wikipedia.org
+  - reddit.com
+  - medium.com
+  - linkedin.com
+
+source_types:
+  primary: "Pierwotne źródło: dokumentacja, ustawa, badanie, oficjalna statystyka, dane producenta."
+  secondary: "Opracowanie źródła pierwotnego przez wiarygodny podmiot."
+  internal: "Dane właściciela projektu potwierdzone przez właściciela (owner_confirmation wymagane)."
+  expert: "Wypowiedź prawdziwego, nazwanego eksperta, z jego zgodą."
+
+# Strictness per content_risk.level
+risk_levels:
+  low:    {material_requires: [VERIFIED, PARTIALLY VERIFIED], max_source_age_months: 36, min_sources_material: 1}
+  medium: {material_requires: [VERIFIED],                     max_source_age_months: 24, min_sources_material: 1}
+  high:   {material_requires: [VERIFIED],                     max_source_age_months: 18, min_sources_material: 2}
+  ymyl:   {material_requires: [VERIFIED],                     max_source_age_months: 12, min_sources_material: 2, require_expert_review: true}
+
+statuses: [VERIFIED, PARTIALLY VERIFIED, UNVERIFIED, OUTDATED, CONTRADICTED]

@@ -1,0 +1,19 @@
+{
+  "section_id": "dlugosc",
+  "goal": "Obalić mit limitu znaków",
+  "user_question": "Ile znaków może mieć meta description?",
+  "answer": "Google nie podaje limitu; snippet jest przycinany do szerokości urządzenia.",
+  "justification": "Na podstawie dokumentacji Google Search Central (S1), pobranej 2026-12-08.",
+  "source_ids": [
+    "S1"
+  ],
+  "unique_value": "Rozróżnia ostrzeżenia wtyczek od reguł Google",
+  "consistency_check": {
+    "checked_against": [
+      "intro",
+      "skad-opis"
+    ],
+    "conflicts": []
+  },
+  "owner_input_used": []
+}

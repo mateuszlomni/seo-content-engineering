@@ -1,0 +1,134 @@
+{
+  "summary": {
+    "PASS": 11,
+    "WARN": 1,
+    "FAIL": 0,
+    "PENDING_PRODUCTION": 9
+  },
+  "checks": [
+    {
+      "check": "title",
+      "status": "PASS",
+      "detail": "55 chars (Google: no limit, truncates to device width)"
+    },
+    {
+      "check": "meta_description",
+      "status": "PASS",
+      "detail": "136 chars"
+    },
+    {
+      "check": "slug",
+      "status": "PASS",
+      "detail": "16 chars"
+    },
+    {
+      "check": "canonical",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "robots_meta",
+      "status": "PASS",
+      "detail": "index,follow"
+    },
+    {
+      "check": "single_h1",
+      "status": "PASS",
+      "detail": "1 H1"
+    },
+    {
+      "check": "heading_hierarchy",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "internal_links_count",
+      "status": "PASS",
+      "detail": "3 (min 2, max 12)"
+    },
+    {
+      "check": "internal_links_known",
+      "status": "PASS",
+      "detail": "all targets in inventory"
+    },
+    {
+      "check": "broken_links",
+      "status": "PENDING_PRODUCTION",
+      "detail": "run `seo.py check-links` with network access",
+      "how_to_verify": "python scripts/seo.py check-links --file 05-draft/article.md"
+    },
+    {
+      "check": "image_alt",
+      "status": "PASS",
+      "detail": "1 images with alt"
+    },
+    {
+      "check": "eeat_author",
+      "status": "WARN",
+      "detail": "no named person as author (project has no author_profiles) — E-E-A-T 'Who' is weaker; ask the owner for a real author"
+    },
+    {
+      "check": "structured_data_rich_results_test",
+      "status": "PENDING_PRODUCTION",
+      "detail": "validate rendered page",
+      "how_to_verify": "https://search.google.com/test/rich-results and https://validator.schema.org"
+    },
+    {
+      "check": "open_graph",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "rendered_output",
+      "status": "PENDING_PRODUCTION",
+      "detail": "CMS output not verified",
+      "how_to_verify": "re-run with --html <rendered page>"
+    },
+    {
+      "check": "indexability_gsc",
+      "status": "PENDING_PRODUCTION",
+      "detail": "",
+      "how_to_verify": "GSC URL Inspection API (seo.py integrations gsc-inspect) after publication"
+    },
+    {
+      "check": "robots_txt_allows",
+      "status": "PENDING_PRODUCTION",
+      "detail": "",
+      "how_to_verify": "fetch https://<domain>/robots.txt and test the URL"
+    },
+    {
+      "check": "sitemap_inclusion",
+      "status": "PENDING_PRODUCTION",
+      "detail": "",
+      "how_to_verify": "confirm the URL appears in sitemap.xml after publication"
+    },
+    {
+      "check": "javascript_rendering",
+      "status": "PENDING_PRODUCTION",
+      "detail": "",
+      "how_to_verify": "URL Inspection > view rendered HTML; main content must be in rendered DOM"
+    },
+    {
+      "check": "core_web_vitals",
+      "status": "PENDING_PRODUCTION",
+      "detail": "",
+      "how_to_verify": "PageSpeed Insights / CrUX field data after enough traffic; check heavy embeds, image sizes"
+    },
+    {
+      "check": "http_status_200",
+      "status": "PENDING_PRODUCTION",
+      "detail": "",
+      "how_to_verify": "curl -I the final URL; no redirect chains"
+    }
+  ],
+  "ok": true,
+  "meta": {
+    "agent": "technical-seo-agent",
+    "run_id": "run",
+    "created_at": "2026-12-08T14:33:36+00:00",
+    "status": "OK",
+    "inputs": [],
+    "blockers": [],
+    "data_gaps": []
+  }
+}

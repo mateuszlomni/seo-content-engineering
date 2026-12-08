@@ -1,0 +1,24 @@
+language: en
+phrases:
+  - {text: "it is worth noting", severity: block}
+  - {text: "it's worth noting", severity: block}
+  - {text: "in today's fast-paced world", severity: block}
+  - {text: "in today's digital age", severity: block}
+  - {text: "let's dive in", severity: block}
+  - {text: "dive into", severity: warn}
+  - {text: "delve into", severity: block}
+  - {text: "game-changer", severity: block}
+  - {text: "revolutionary solution", severity: block}
+  - {text: "seamless experience", severity: block}
+  - {text: "unlock the power", severity: block}
+  - {text: "a testament to", severity: warn}
+  - {text: "plays a crucial role", severity: block}
+  - {regex: "whether you're an? .{1,40} or an? ", severity: block, label: "Whether you're a X or a Y"}
+  - {regex: "in conclusion,? it can be said", severity: block, label: "In conclusion, it can be said"}
+  - {regex: "^in conclusion\\b", severity: warn, label: "In conclusion"}
+  - {regex: "it'?s not just .{1,40}, it'?s", severity: warn, label: "It's not just X, it's Y"}
+style_rules:
+  max_em_dashes_per_1000_words: 4
+  paragraph_length_cv_min: 0.18
+  max_same_sentence_opening: 3
+  max_sentence_words: 30

@@ -1,0 +1,21 @@
+{
+  "section_id": "kontrola",
+  "goal": "Kontrola snippetu",
+  "user_question": "Jak zablokować wyświetlanie opisu w Google?",
+  "answer": "nosnippet, max-snippet:[liczba], data-nosnippet na span/div/section.",
+  "justification": "Na podstawie dokumentacji Google Search Central (S2), pobranej 2026-12-08.",
+  "source_ids": [
+    "S2"
+  ],
+  "unique_value": "Zestawienie trzech reguł z przykładem kodu i konsekwencjami",
+  "consistency_check": {
+    "checked_against": [
+      "intro",
+      "skad-opis",
+      "dlugosc",
+      "jak-napisac"
+    ],
+    "conflicts": []
+  },
+  "owner_input_used": []
+}

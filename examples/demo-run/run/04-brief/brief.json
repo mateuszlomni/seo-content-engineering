@@ -1,0 +1,81 @@
+{
+  "meta": {"agent": "content-brief-agent", "run_id": "run", "status": "OK"},
+  "goal": "Pomóc osobie edytującej stronę w CMS napisać opis strony, który Google może pokazać w wynikach, i zrozumieć, kiedy Google go nie użyje. Cel biznesowy: zapytania o audyt SEO.",
+  "primary_intent": {"type": "informational", "evidence": "SERP niedostępny (brak integracji). Intencja wnioskowana z modyfikatorów fraz wspierających ('jak napisać') i z typu treści dokumentacji Google; do weryfikacji, gdy będzie zrzut SERP."},
+  "persona_id": "marketer",
+  "funnel_stage": "awareness",
+  "primary_keyword": "meta description",
+  "supporting_keywords": [
+    {"keyword": "jak napisać meta description", "source": "audience_problem", "volume": null, "volume_status": "unavailable"},
+    {"keyword": "długość meta description", "source": "audience_problem", "volume": null, "volume_status": "unavailable"},
+    {"keyword": "opis strony w wynikach google", "source": "audience_problem", "volume": null, "volume_status": "unavailable"}
+  ],
+  "entities": [
+    {"name": "snippet (fragment opisu w wynikach)", "type": "concept", "why": "to, co faktycznie widzi użytkownik"},
+    {"name": "nosnippet", "type": "directive", "why": "wyłącza snippet"},
+    {"name": "max-snippet", "type": "directive", "why": "ogranicza długość snippetu"},
+    {"name": "data-nosnippet", "type": "html_attribute", "why": "wyklucza fragment strony"},
+    {"name": "Google Search Central", "type": "organization", "why": "źródło pierwotne"}
+  ],
+  "title": "Meta description: jak napisać opis, który Google pokaże",
+  "meta_description": "Kiedy Google pokazuje meta description, a kiedy tworzy opis sam? Długość, zasady pisania, przykłady i reguły nosnippet oraz max-snippet.",
+  "slug": "meta-description",
+  "h1": "Meta description: jak napisać opis strony do wyników Google",
+  "outline": [
+    {"id": "skad-opis", "level": 2, "heading": "Skąd Google bierze opis strony w wynikach?", "goal": "Wyjaśnić, że opis w wynikach to snippet tworzony głównie z treści strony",
+     "answer_type": "explanation", "questions": ["Czy Google zawsze pokazuje mój meta description?", "Dlaczego Google zmienia opis mojej strony?"],
+     "claims": [{"id": "B1", "claim": "Google tworzy snippet głównie z treści strony", "source_ids": ["S1"]},
+                {"id": "B2", "claim": "Meta description bywa używany, gdy opisuje stronę trafniej niż jej treść", "source_ids": ["S1"]},
+                {"id": "B3", "claim": "Snippet może się różnić w zależności od zapytania", "source_ids": ["S1"]}]},
+    {"id": "dlugosc", "level": 2, "heading": "Jak długi powinien być meta description?", "goal": "Obalić mit sztywnego limitu znaków", "answer_type": "explanation",
+     "questions": ["Ile znaków może mieć meta description?"],
+     "claims": [{"id": "B4", "claim": "Brak limitu długości; snippet jest przycinany do szerokości urządzenia", "source_ids": ["S1"]}]},
+    {"id": "jak-napisac", "level": 2, "heading": "Jak napisać dobry meta description?", "goal": "Zasady pisania oparte na wytycznych Google", "answer_type": "list",
+     "questions": ["Jak napisać meta description?"],
+     "claims": [{"id": "B5", "claim": "Identyczne opisy na wielu stronach nie pomagają", "source_ids": ["S1"]},
+                {"id": "B6", "claim": "Długie ciągi słów kluczowych rzadziej trafiają do snippetu", "source_ids": ["S1"]},
+                {"id": "B7", "claim": "Programowe generowanie opisów jest dopuszczalne w dużych serwisach", "source_ids": ["S1"]}],
+     "children": [
+       {"id": "unikalny-opis", "level": 3, "heading": "Osobny opis dla każdej strony", "goal": "Unikalność", "questions": ["Czy wszystkie strony mogą mieć ten sam opis?"]},
+       {"id": "konkretne-fakty", "level": 3, "heading": "Konkretne informacje zamiast listy słów kluczowych", "goal": "Treść opisu", "questions": ["Co wpisać do meta description?"]},
+       {"id": "duze-serwisy", "level": 3, "heading": "Opisy generowane automatycznie", "goal": "Skala", "questions": ["Jak tworzyć opisy dla tysięcy produktów?"]}
+     ]},
+    {"id": "kontrola", "level": 2, "heading": "Jak ograniczyć albo wyłączyć snippet?", "goal": "Reguły nosnippet, max-snippet, data-nosnippet", "answer_type": "steps",
+     "questions": ["Jak zablokować wyświetlanie opisu w Google?"],
+     "claims": [{"id": "B8", "claim": "nosnippet wyłącza snippet i wejście do AI Overviews/AI Mode", "source_ids": ["S2"]},
+                {"id": "B9", "claim": "max-snippet:0 = nosnippet; -1 = Google wybiera długość", "source_ids": ["S2"]},
+                {"id": "B10", "claim": "data-nosnippet działa na span, div, section", "source_ids": ["S2"]}]},
+    {"id": "checklista", "level": 2, "heading": "Checklista przed publikacją opisu", "goal": "Zamienić wytyczne w kroki do sprawdzenia", "answer_type": "decision",
+     "questions": ["Jak sprawdzić, czy opis jest dobry?"]}
+  ],
+  "sources": [
+    {"id": "S1", "url": "https://developers.google.com/search/docs/appearance/snippet", "title": "Control your snippets in search results", "publisher": "Google Search Central", "type": "primary", "accessed": "2026-12-08"},
+    {"id": "S2", "url": "https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag", "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications", "publisher": "Google Search Central", "type": "primary", "accessed": "2026-12-08"}
+  ],
+  "internal_links": [
+    {"target_url": "https://www.demo-agencja.example/blog/meta-tagi-seo/", "anchor": "przegląd meta tagów", "section_id": "skad-opis", "reason": "kontekst + zapobieganie kanibalizacji (link w obie strony)"},
+    {"target_url": "https://www.demo-agencja.example/blog/jak-napisac-title/", "anchor": "jak napisać tag title", "section_id": "jak-napisac", "reason": "kolejny element wyniku wyszukiwania"},
+    {"target_url": "https://www.demo-agencja.example/uslugi/audyt-seo/", "anchor": "audyt SEO", "section_id": "checklista", "reason": "CTA usługowe"}
+  ],
+  "ctas": [{"text": "Zamów audyt SEO", "type": "service_link", "section_id": "checklista"}],
+  "visuals_proposed": [{"id": "V1", "type": "table", "purpose": "Porównanie reguł kontroli snippetu", "data_source": "S2", "section_id": "kontrola"}],
+  "information_gain": [
+    {"type": "decision_framework", "description": "Checklista: każda wytyczna Google zamieniona w pytanie kontrolne tak/nie", "status": "available"},
+    {"type": "synthesis_of_primary_sources", "description": "Połączenie zasad pisania opisu (S1) z regułami kontroli snippetu (S2) w jednym miejscu", "status": "available"},
+    {"type": "case_study", "description": "Dane CTR przed/po zmianie opisów u klientów agencji", "status": "needs_owner"}
+  ],
+  "faq": [],
+  "structured_data_decision": {"types": ["Article", "BreadcrumbList"], "faq_schema": false,
+    "justification": "Brak sekcji FAQ; FAQPage nie daje wyników rozszerzonych w Google (wycofane od 7.05.2026). Article + BreadcrumbList zgodnie z konfiguracją projektu."},
+  "risks": [
+    {"risk": "Sugerowanie, że meta description wpływa na pozycje", "mitigation": "Nie twierdzić tego; źródło S1 nie mówi nic o rankingu"},
+    {"risk": "Podawanie 'limitu 160 znaków' jako reguły Google", "mitigation": "Cytować S1: brak limitu, przycinanie do szerokości urządzenia"}
+  ],
+  "owner_questions": [
+    {"question": "Czy agencja ma zanonimizowane dane CTR z GSC przed i po zmianie opisów u klienta (za zgodą klienta)?", "why": "Information gain: case study zamiast samych wytycznych", "blocking": false, "answer": null},
+    {"question": "Kto jest autorem artykułu (prawdziwa osoba z bio)?", "why": "E-E-A-T: w konfiguracji brak author_profiles", "blocking": false, "answer": null}
+  ],
+  "length_rationale": "Pięć pytań użytkownika (skąd opis, długość, jak pisać, jak kontrolować, jak sprawdzić) — każda sekcja odpowiada na jedno; bez historii meta tagów i porad o innych elementach strony.",
+  "cannibalization_decision": {"decision": "CREATE_NEW", "justification": "Przegląd /blog/meta-tagi-seo/ (overlap 0.45, risk medium) ma jedną sekcję o opisie; nowy artykuł pogłębia temat, linki w obie strony. Brak GSC — kontrola po 30 dniach."},
+  "data_gaps": ["SERP niedostępny (brak integracji i zrzutu ręcznego)", "Wolumeny fraz niedostępne", "GSC niedostępne — nakładanie się zapytań niezmierzone", "Brak prawdziwego autora w konfiguracji projektu"]
+}

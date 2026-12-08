@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Section metadata written by Section Writer Agent next to each section file",
+  "type": "object",
+  "required": ["section_id", "goal", "user_question", "answer", "justification", "source_ids", "unique_value", "consistency_check"],
+  "properties": {
+    "section_id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "goal": {"type": "string", "minLength": 5},
+    "user_question": {"type": "string", "minLength": 5},
+    "answer": {"type": "string", "minLength": 10, "description": "1-2 sentence direct answer the section gives"},
+    "justification": {"type": "string", "minLength": 10, "description": "why the answer is correct / what supports it"},
+    "source_ids": {"type": "array", "items": {"type": "string"}},
+    "sources_not_required_reason": {"type": "string"},
+    "unique_value": {"type": "string", "minLength": 5, "description": "what this section adds beyond the SERP"},
+    "consistency_check": {"type": "object", "required": ["checked_against", "conflicts"],
+      "properties": {"checked_against": {"type": "array", "items": {"type": "string"}},
+                     "conflicts": {"type": "array", "items": {"type": "string"}}}},
+    "owner_input_used": {"type": "array", "items": {"type": "string"}}
+  }
+}
