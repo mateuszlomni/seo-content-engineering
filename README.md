@@ -201,3 +201,7 @@ That outcome is the point. The system refused to publish an article that was fac
 - Text heuristics (prefix stemming for Polish, regex claim detection, topic overlap) are a sieve for the agents, not an oracle.
 - Facts about Google Search are current as of **2026-12-08**. For example, FAQ rich results were deprecated on 7 May 2026, and there is no fixed title or meta description length limit. Review [`references/google-search-central.md`](references/google-search-central.md) periodically.
 - Nothing here guarantees visibility in AI Overviews, ChatGPT or Perplexity. GEO techniques are treated as hypotheses.
+
+## License
+
+[MIT](LICENSE) © 2026 mateuszlomni

@@ -84,3 +84,7 @@ z błędem krytycznym (audyt, technical FAIL, edycja po akceptacji, zakazane fra
   2026-12-08 — `references/google-search-central.md` wymaga okresowego przeglądu.
 - Nie ma gwarancji widoczności w AI Overviews / ChatGPT / Perplexity; GEO to hipotezy.
 - System nie omija detektorów AI i nie służy do tego — redakcja językowa dotyczy jakości tekstu.
+
+## Licencja
+
+[MIT](LICENSE) © 2026 mateuszlomni

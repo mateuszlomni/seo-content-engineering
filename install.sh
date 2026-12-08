@@ -22,7 +22,7 @@ SKILL="$CLAUDE/skills/seo-content-engineering"
 mkdir -p "$SKILL" "$CLAUDE/agents" "$CLAUDE/commands"
 
 # 1) skill payload (no venv, no caches, no tests output, never .env)
-for d in SKILL.md README.md README.pl.md requirements.txt .env.example scripts configs schemas references workflows templates examples tests; do
+for d in SKILL.md README.md README.pl.md LICENSE requirements.txt .env.example scripts configs schemas references workflows templates examples tests; do
   [ -e "$SRC/$d" ] || continue
   rm -rf "$SKILL/$d"
   cp -R "$SRC/$d" "$SKILL/$d"
