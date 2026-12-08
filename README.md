@@ -158,7 +158,7 @@ configs/                 project template, scoring weights and caps, banned phra
 schemas/                 JSON Schemas for every hand-off (brief, claim ledger, audit report…)
 templates/               brief, section meta, technical meta, decision and monitoring reports
 claude-code/commands/    10 slash commands
-tests/                   64 unittest tests
+tests/                   70 unittest tests
 examples/                demo project and a full recorded demo run
 ```
 
@@ -168,7 +168,7 @@ examples/                demo project and a full recorded demo run
 cd tests && ../.venv/bin/python -m unittest discover -s . -v
 ```
 
-The 64 tests cover:
+The 70 tests cover:
 - no SERP data,
 - invalid sources (AI answer engines, Wikipedia-only, broken links, internal data without owner confirmation),
 - conflicting statistics and wrong calculations,
@@ -177,7 +177,8 @@ The 64 tests cover:
 - failed audits: threshold, escalation, missing independence, leaked self-assessment, inflated grades, owner-only fixes,
 - running with no paid integrations,
 - publishing with a critical error,
-- the CLI exit-code contract.
+- the CLI exit-code contract,
+- robots.txt handling per RFC 9309 (longest match wins, own User-Agent, 4xx = allowed, 5xx = blocked).
 
 ## Demo: a real run that was correctly *not* published
 

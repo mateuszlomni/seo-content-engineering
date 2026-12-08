@@ -39,7 +39,7 @@ Potem:
 | `schemas/` | JSON Schema kontraktów (brief, claim-ledger, audit-report, serp, visuals, meta, monitoring…) |
 | `templates/` | brief, meta sekcji, meta techniczne, decyzja publikacyjna, raport audytu i monitoringu, pytania do właściciela |
 | `claude-code/commands/` | 10 komend slash, po jednej na tryb |
-| `tests/` | 64 testy `unittest` (scenariusze błędów + kontrakt CLI) |
+| `tests/` | 70 testów `unittest` (scenariusze błędów, kontrakt CLI, robots.txt) |
 | `examples/` | projekt demo i pełny przebieg demo dla jednego artykułu |
 
 ## Przebieg NEW_ARTICLE (skrót)
